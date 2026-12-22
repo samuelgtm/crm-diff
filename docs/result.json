@@ -1,0 +1,34 @@
+{
+  "command": "python -I -B -S try_case.py --json",
+  "observed": {
+    "complete": "HOLD",
+    "effectCount": 0,
+    "issue": "BRANCH_MISMATCH",
+    "missingPage": "UNVERIFIED",
+    "owners": [
+      {
+        "change": -1800000,
+        "currency": "USD",
+        "held": 0,
+        "imported": 0,
+        "matched": 0,
+        "original": 1800000,
+        "owner": "East"
+      },
+      {
+        "change": 1800000,
+        "currency": "USD",
+        "held": 1800000,
+        "imported": 3000000,
+        "matched": 1200000,
+        "original": 1200000,
+        "owner": "West"
+      }
+    ],
+    "retry": 0,
+    "revoked": "DENIED",
+    "secondBook": 4650001,
+    "unit": "USD cents"
+  },
+  "sample": true
+}

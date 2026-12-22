@@ -1,0 +1,15 @@
+{
+  "schema": "site-register/1",
+  "owner": "territory-control",
+  "workspace": "fictional-sites",
+  "source": "book",
+  "target": "import",
+  "cutoff": "2026-06-30T23:59:59Z",
+  "revision": "sites-2",
+  "bindings": {
+    "ash": "birch",
+    "birch": "ash",
+    "cedar": "cedar",
+    "dune": "dune"
+  }
+}

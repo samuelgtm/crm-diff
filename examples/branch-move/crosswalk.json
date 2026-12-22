@@ -1,0 +1,30 @@
+{
+  "schema": "branch-map/1",
+  "workspace": "north-demo",
+  "source": "legacy",
+  "target": "cutover",
+  "revision": 3,
+  "mappings": [
+    {
+      "external_id": "E",
+      "branch_id": "E",
+      "approved": true,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z"
+    },
+    {
+      "external_id": "W",
+      "branch_id": "W",
+      "approved": true,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z"
+    },
+    {
+      "external_id": "Q",
+      "branch_id": "Q",
+      "approved": true,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z"
+    }
+  ]
+}

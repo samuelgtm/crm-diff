@@ -1,0 +1,4 @@
+Id,AccountId,PrimaryContactId,Amount,CurrencyIsoCode,StageName,CreatedDate
+SQ11,LOC02,CX1,46500.01,USD,Negotiation,2026-10-10
+SQ12,LOC02,CX2,18.24,EUR,Discovery,2026-11-07
+SQ13,LOC02,CX2,224.00,USD,Closed Won,2026-09-01

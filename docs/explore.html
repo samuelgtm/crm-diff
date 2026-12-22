@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self' file:; font-src data:; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>CRM Reconcile · Pipeline ownership</title>
+<style>
+:root{color-scheme:light;--ink:#122c35;--quiet:#49606b;--accent:#224fca;--rule:#c5d0d2;--m-state:140ms;--m-ease:ease-out}
+*{box-sizing:border-box}
+body{max-width:1020px;margin:auto;padding:24px 30px 45px;font:16px/1.55 "Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+h1{font-size:21px;letter-spacing:-.4px;line-height:1.2;margin:0}
+header span{white-space:nowrap;font:600 12px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:1px;color:var(--quiet)}
+figure{margin:0}svg{display:block;width:100%;height:auto}
+.small{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+fieldset{border:0;padding:0;min-width:0;margin:22px 0 16px}
+legend{padding:0;font-size:clamp(19px,3vw,24px);line-height:1.3;font-weight:650;letter-spacing:-.4px;margin-bottom:12px}
+.options{display:flex;flex-wrap:wrap;gap:7px}
+label{display:inline-flex;align-items:center;min-height:44px;padding:7px 14px;gap:7px;border:1px solid var(--rule);border-radius:7px;cursor:pointer;font-size:15px;font-weight:600;transition:background-color var(--m-state) var(--m-ease)}
+input{margin:0;width:15px;height:15px;accent-color:var(--accent)}
+label:hover{border-color:var(--accent)}
+label:has(input:checked){background:var(--accent);color:white;border-color:var(--accent)}
+label:has(:focus-visible),summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+article{border-left:3px solid var(--accent);padding:1px 18px;margin:20px 0}
+h2{font-size:20px;line-height:1.3;margin:0 0 6px}
+p{margin:0;max-width:78ch}
+@supports selector(fieldset:has(input:checked)){
+.output article{display:none}
+fieldset:has(#r0:checked) #out0{display:block}
+fieldset:has(#r1:checked) #out1{display:block}
+fieldset:has(#r2:checked) #out2{display:block}
+}
+details{border-top:1px solid var(--rule);padding:9px 0}
+summary{padding:4px 0;cursor:pointer;font-weight:650;color:var(--accent)}
+pre{font:14px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f6;padding:15px;border-radius:7px;max-height:380px;overflow:auto}
+footer{border-top:1px solid var(--rule);padding:14px 0;font-size:14px;color:var(--quiet)}
+@media(max-width:660px){body{padding:14px}.wide{display:none}.small{display:block}header{margin:0 0 12px}header span{letter-spacing:0;font-size:11px}h1{font-size:17px}label{padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){label{transition:none}}
+@media print{.options,.small{display:none}.wide{display:block}.output article{display:block!important;break-inside:avoid}pre{max-height:none}}
+</style>
+<link rel="stylesheet" href="design/fonts.css"><link rel="stylesheet" href="design/theme.css"></head>
+<body class="other">
+<header><h1>CRM Reconcile</h1><span>Offline example</span></header>
+<main>
+<figure data-picture aria-label="Pipeline ownership">
+<div class="wide"><svg xmlns="http://www.w3.org/2000/svg" width="940" height="477" viewBox="0 0 940 477" role="img" aria-label="East has $18,000 and West $12,000 before import. The staged export assigns all $30,000 to West. D7 accounts for the $18,000 on hold.">
+<title>Same $30,000 total. A different owner.</title><desc>East has $18,000 and West $12,000 before import. The staged export assigns all $30,000 to West. D7 accounts for the $18,000 on hold.</desc>
+<rect width="940" height="477" rx="12" fill="#f3f6fb"/>
+<g transform="translate(44 0)" aria-hidden="true" style="font-variant-numeric:tabular-nums"><path d="M0 31L22 31" fill="none" stroke="#224fca" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="36" fill="#224fca" font-family="ui-monospace,Consolas,Liberation Mono,monospace" font-size="15" font-weight="600" text-anchor="start">PIPELINE OWNERSHIP</text>
+<text x="852" y="36" fill="#50627a" font-family="ui-monospace,Consolas,Liberation Mono,monospace" font-size="14" font-weight="600" text-anchor="end">FICTIONAL CASE</text>
+<text x="0" y="87" fill="#102740" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="35" font-weight="700" text-anchor="start">Same $30,000 total. A different owner.</text>
+<path d="M0 108L852 108" fill="none" stroke="#cad4e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 126)">
+<text x="0" y="18" fill="#50627a" font-family="ui-monospace,Consolas,Liberation Mono,monospace" font-size="15" font-weight="600" text-anchor="start">BEFORE IMPORT</text>
+<text x="852" y="18" fill="#50627a" font-family="ui-monospace,Consolas,Liberation Mono,monospace" font-size="15" font-weight="600" text-anchor="end">STAGED IN WEST</text>
+<text x="0" y="52" fill="#102740" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="26" font-weight="700" text-anchor="start">$30,000</text>
+<text x="852" y="52" fill="#102740" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="26" font-weight="700" text-anchor="end">$30,000</text>
+<path d="M8 85 C340.8 85 511.2 119 844 119 v88.2 C511.2 207.2 340.8 173.2 8 173.2 Z" fill="#224fca" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="0.15"/>
+<rect x="0" y="85" width="8" height="88.2" rx="2" fill="#224fca" stroke="none" stroke-width="1"/>
+<rect x="844" y="119" width="8" height="88.2" rx="2" fill="#224fca" stroke="none" stroke-width="1"/>
+<text x="18" y="134.1" fill="#224fca" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="18" font-weight="650" text-anchor="start">East  $18,000</text>
+<text x="834" y="168.1" fill="#224fca" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="18" font-weight="700" text-anchor="end">D7 on hold</text>
+<path d="M8 198.2 C340.8 198.2 511.2 207.2 844 207.2 v58.8 C511.2 266 340.8 257 8 257 Z" fill="#50627a" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="0.09"/>
+<rect x="0" y="198.2" width="8" height="58.8" rx="2" fill="#50627a" stroke="none" stroke-width="1"/>
+<rect x="844" y="207.2" width="8" height="58.8" rx="2" fill="#50627a" stroke="none" stroke-width="1"/>
+<text x="18" y="232.6" fill="#50627a" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="18" font-weight="650" text-anchor="start">West  $12,000</text>
+<text x="834" y="241.6" fill="#50627a" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="18" font-weight="700" text-anchor="end">Matched</text>
+<path d="M511.2 130L443.04 86" fill="none" stroke="#224fca" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="511.2" cy="130" r="4" fill="#224fca" stroke="none" stroke-width="2"/>
+<text x="438.04" y="78" fill="#224fca" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="18" font-weight="700" text-anchor="middle">$18,000 moves</text>
+</g>
+<path d="M0 423L852 423" fill="none" stroke="#cad4e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="0" y="452" fill="#50627a" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="16" font-weight="500" text-anchor="start">East lost the full value of D7 in staging. West can account for only $12,000 as matched.</text></g>
+</svg>
+</div><div class="small"><svg xmlns="http://www.w3.org/2000/svg" width="400" height="514" viewBox="0 0 400 514" role="img" aria-label="East has $18,000 and West $12,000 before import. The staged export assigns all $30,000 to West. D7 accounts for the $18,000 on hold.">
+<title>Same $30,000 total. A different owner.</title><desc>East has $18,000 and West $12,000 before import. The staged export assigns all $30,000 to West. D7 accounts for the $18,000 on hold.</desc>
+<rect width="400" height="514" rx="12" fill="#f3f6fb"/>
+<g transform="translate(22 0)" aria-hidden="true" style="font-variant-numeric:tabular-nums"><path d="M0 31L22 31" fill="none" stroke="#224fca" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="36" fill="#224fca" font-family="ui-monospace,Consolas,Liberation Mono,monospace" font-size="12" font-weight="600" text-anchor="start">PIPELINE OWNERSHIP</text>
+<text x="356" y="36" fill="#50627a" font-family="ui-monospace,Consolas,Liberation Mono,monospace" font-size="12" font-weight="600" text-anchor="end">FICTIONAL CASE</text>
+<text x="0" y="77" fill="#102740" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="25" font-weight="700" text-anchor="start">Same $30,000 total.</text>
+<text x="0" y="106" fill="#102740" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="25" font-weight="700" text-anchor="start">A different owner.</text>
+<path d="M0 128L356 128" fill="none" stroke="#cad4e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 146)">
+<text x="0" y="18" fill="#50627a" font-family="ui-monospace,Consolas,Liberation Mono,monospace" font-size="12" font-weight="600" text-anchor="start">BEFORE IMPORT</text>
+<text x="356" y="18" fill="#50627a" font-family="ui-monospace,Consolas,Liberation Mono,monospace" font-size="12" font-weight="600" text-anchor="end">STAGED IN WEST</text>
+<text x="0" y="52" fill="#102740" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="21" font-weight="700" text-anchor="start">$30,000</text>
+<text x="356" y="52" fill="#102740" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="21" font-weight="700" text-anchor="end">$30,000</text>
+<path d="M8 85 C142.4 85 213.6 119 348 119 v88.2 C213.6 207.2 142.4 173.2 8 173.2 Z" fill="#224fca" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="0.15"/>
+<rect x="0" y="85" width="8" height="88.2" rx="2" fill="#224fca" stroke="none" stroke-width="1"/>
+<rect x="348" y="119" width="8" height="88.2" rx="2" fill="#224fca" stroke="none" stroke-width="1"/>
+<text x="18" y="134.1" fill="#224fca" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="15" font-weight="650" text-anchor="start">East  $18,000</text>
+<text x="338" y="168.1" fill="#224fca" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="15" font-weight="700" text-anchor="end">D7 on hold</text>
+<path d="M8 198.2 C142.4 198.2 213.6 207.2 348 207.2 v58.8 C213.6 266 142.4 257 8 257 Z" fill="#50627a" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="0.09"/>
+<rect x="0" y="198.2" width="8" height="58.8" rx="2" fill="#50627a" stroke="none" stroke-width="1"/>
+<rect x="348" y="207.2" width="8" height="58.8" rx="2" fill="#50627a" stroke="none" stroke-width="1"/>
+<text x="18" y="232.6" fill="#50627a" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="15" font-weight="650" text-anchor="start">West  $12,000</text>
+<text x="338" y="241.6" fill="#50627a" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="15" font-weight="700" text-anchor="end">Matched</text>
+<path d="M213.6 130L185.12 86" fill="none" stroke="#224fca" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="213.6" cy="130" r="4" fill="#224fca" stroke="none" stroke-width="2"/>
+<text x="180.12" y="78" fill="#224fca" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="15" font-weight="700" text-anchor="middle">$18,000 moves</text>
+</g>
+<path d="M0 443L356 443" fill="none" stroke="#cad4e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="0" y="472" fill="#50627a" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="13" font-weight="500" text-anchor="start">East lost the full value of D7 in staging.</text>
+<text x="0" y="492" fill="#50627a" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="13" font-weight="500" text-anchor="start">West can account for only $12,000 as matched.</text></g>
+</svg>
+</div>
+<figcaption class="sr">East has $18,000 and West $12,000 before import. The staged export assigns all $30,000 to West. D7 accounts for the $18,000 on hold.</figcaption>
+</figure>
+<fieldset>
+<legend>Which ledger are you looking at?</legend>
+<div class="options"><label><input id="r0" type="radio" name="case" checked>Source</label>
+<label><input id="r1" type="radio" name="case">Staging</label>
+<label><input id="r2" type="radio" name="case">Reconciled</label></div>
+<div class="output" aria-live="polite" aria-atomic="true"><article id="out0"><h2><span class="sr">Source. </span>East and West split the book</h2><p>East owns $18,000. West owns $12,000. Keep the site relation with each opportunity.</p></article>
+<article id="out1"><h2><span class="sr">Staging. </span>$30,000 now sits with West</h2><p>West appears to gain $18,000 without winning a new deal. D7 has moved across the branch boundary.</p></article>
+<article id="out2"><h2><span class="sr">Reconciled. </span>$18,000 stays on hold</h2><p>West has $12,000 matched. Ask the source steward for an independent site check before accepting a correction.</p></article></div>
+</fieldset>
+<details><summary>Reproduce the example</summary>
+<p>Run from the CRM Reconcile repository root. Each line runs independently on the included fictional data.</p><pre>python -B -m crm_reconcile.exposure</pre></details>
+<details><summary>Inspect the underlying values</summary>
+<p>Amounts ending in <code>_minor</code> use the currency’s smallest unit. Times ending in <code>_ms</code> are milliseconds.</p><pre>{
+  &quot;changes&quot;: [
+    {
+      &quot;deal&quot;: &quot;D7&quot;,
+      &quot;movement&quot;: &quot;OWNER_MOVE&quot;,
+      &quot;check&quot;: &quot;BRANCH_MISMATCH&quot;,
+      &quot;owners&quot;: {
+        &quot;source&quot;: &quot;East&quot;,
+        &quot;staged&quot;: &quot;West&quot;
+      },
+      &quot;amounts&quot;: {
+        &quot;source&quot;: [
+          &quot;USD&quot;,
+          1800000
+        ],
+        &quot;staged&quot;: [
+          &quot;USD&quot;,
+          1800000
+        ]
+      }
+    }
+  ],
+  &quot;owners&quot;: [
+    {
+      &quot;owner&quot;: &quot;East&quot;,
+      &quot;currency&quot;: &quot;USD&quot;,
+      &quot;original&quot;: 1800000,
+      &quot;imported&quot;: 0,
+      &quot;change&quot;: -1800000,
+      &quot;held&quot;: 0,
+      &quot;matched&quot;: 0
+    },
+    {
+      &quot;owner&quot;: &quot;West&quot;,
+      &quot;currency&quot;: &quot;USD&quot;,
+      &quot;original&quot;: 1200000,
+      &quot;imported&quot;: 3000000,
+      &quot;change&quot;: 1800000,
+      &quot;held&quot;: 1800000,
+      &quot;matched&quot;: 1200000
+    }
+  ],
+  &quot;equal_totals&quot;: true
+}</pre></details>
+</main>
+<footer>These choices show saved results. Selecting one changes only this page. No data leaves the file.</footer>
+</body></html>

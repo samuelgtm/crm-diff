@@ -1,0 +1,52 @@
+{
+  "schema": "decision-figure/1",
+  "project": "crm-reconcile",
+  "fixture": "fictional",
+  "commands": [
+    "python -B -m crm_reconcile.exposure"
+  ],
+  "values": {
+    "changes": [
+      {
+        "deal": "D7",
+        "movement": "OWNER_MOVE",
+        "check": "BRANCH_MISMATCH",
+        "owners": {
+          "source": "East",
+          "staged": "West"
+        },
+        "amounts": {
+          "source": [
+            "USD",
+            1800000
+          ],
+          "staged": [
+            "USD",
+            1800000
+          ]
+        }
+      }
+    ],
+    "owners": [
+      {
+        "owner": "East",
+        "currency": "USD",
+        "original": 1800000,
+        "imported": 0,
+        "change": -1800000,
+        "held": 0,
+        "matched": 0
+      },
+      {
+        "owner": "West",
+        "currency": "USD",
+        "original": 1200000,
+        "imported": 3000000,
+        "change": 1800000,
+        "held": 1800000,
+        "matched": 1200000
+      }
+    ],
+    "equal_totals": true
+  }
+}

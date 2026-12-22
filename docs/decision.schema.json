@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "else": {
+    "not": {
+      "required": [
+        "input_sha256"
+      ]
+    },
+    "properties": {
+      "checked": {
+        "maxItems": 0
+      },
+      "facts": {
+        "maxProperties": 0
+      }
+    },
+    "required": [
+      "reason"
+    ]
+  },
+  "if": {
+    "properties": {
+      "state": {
+        "enum": [
+          "REVIEW",
+          "HOLD"
+        ]
+      }
+    }
+  },
+  "properties": {
+    "authority": {
+      "const": "none"
+    },
+    "checked": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "edition": {
+      "const": "0.3.0"
+    },
+    "external_actions": {
+      "const": 0
+    },
+    "facts": {
+      "type": "object"
+    },
+    "input_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "example",
+        "supplied"
+      ]
+    },
+    "next": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "owner": {
+      "const": "Migration steward"
+    },
+    "reason": {
+      "pattern": "^[A-Z_]+$",
+      "type": "string"
+    },
+    "schema": {
+      "const": "revenue-decision/1"
+    },
+    "state": {
+      "enum": [
+        "REVIEW",
+        "HOLD",
+        "UNVERIFIED",
+        "INVALID"
+      ]
+    },
+    "unchecked": {
+      "const": [
+        "Live CRM state",
+        "Authority to move a deal"
+      ]
+    },
+    "workflow": {
+      "const": "crm-migration-audit"
+    }
+  },
+  "required": [
+    "schema",
+    "workflow",
+    "edition",
+    "mode",
+    "owner",
+    "state",
+    "authority",
+    "external_actions",
+    "checked",
+    "unchecked",
+    "facts",
+    "next"
+  ],
+  "then": {
+    "not": {
+      "required": [
+        "reason"
+      ]
+    },
+    "properties": {
+      "checked": {
+        "const": [
+          "Export page completeness",
+          "Population against the steward roster",
+          "Per-currency balance and held exposure"
+        ]
+      },
+      "facts": {
+        "additionalProperties": false,
+        "properties": {
+          "currency_minor": {},
+          "issues": {},
+          "population_issues": {},
+          "raw_totals_match": {}
+        },
+        "required": [
+          "currency_minor",
+          "issues",
+          "population_issues",
+          "raw_totals_match"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "input_sha256"
+    ]
+  },
+  "title": "A revenue decision for human review",
+  "type": "object"
+}

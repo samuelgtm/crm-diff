@@ -1,0 +1,18 @@
+[project]
+name = "crm-reconcile"
+version = "0.3.0"
+description = "Review CRM migrations that balance financially but break relationships"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.ruff]
+target-version = "py312"
+line-length = 105
+extend-exclude = ["benchmarks/results"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true

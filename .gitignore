@@ -1,0 +1,12 @@
+.env
+.env.*
+*.db
+*.sqlite*
+*.db-*
+*.log
+__pycache__/
+.venv/
+node_modules/
+private/
+exports-local/
+.DS_Store

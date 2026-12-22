@@ -1,0 +1,75 @@
+{
+  "schema": "export-roster/1",
+  "owner": "territory-control",
+  "workspace": "cold-fork",
+  "cutoff": "2026-11-30T12:00:00Z",
+  "scope": "region1",
+  "map_revision": 1,
+  "export_origin": "migration-run",
+  "roster_origin": "finance-book",
+  "source": {
+    "batch": "batch-first",
+    "expected_pages": 1,
+    "ids": {
+      "accounts": [
+        "LOC01",
+        "LOC02"
+      ],
+      "contacts": [
+        "PER002",
+        "PER009"
+      ],
+      "deals": [
+        "FX9001",
+        "FX9002",
+        "FX9003"
+      ]
+    },
+    "aliases": {
+      "contact_id": {},
+      "deal_id": {}
+    },
+    "primary": {
+      "contacts_branch": {},
+      "deals_branch": {
+        "FX9001": "LOC01"
+      },
+      "deals_contact": {}
+    }
+  },
+  "staged": {
+    "batch": "batch-second",
+    "expected_pages": 1,
+    "ids": {
+      "accounts": [
+        "LOC01",
+        "LOC02"
+      ],
+      "contacts": [
+        "PER002",
+        "PER009"
+      ],
+      "deals": [
+        "FX9001",
+        "FX9002",
+        "FX9003"
+      ]
+    },
+    "aliases": {
+      "contact_id": {
+        "CX1": "PER002",
+        "CX2": "PER009"
+      },
+      "deal_id": {
+        "SQ11": "FX9001",
+        "SQ12": "FX9002",
+        "SQ13": "FX9003"
+      }
+    },
+    "primary": {
+      "contacts_branch": {},
+      "deals_branch": {},
+      "deals_contact": {}
+    }
+  }
+}

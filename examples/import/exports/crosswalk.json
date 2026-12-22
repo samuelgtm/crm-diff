@@ -1,0 +1,23 @@
+{
+  "schema": "branch-map/1",
+  "workspace": "cold-fork",
+  "source": "first",
+  "target": "second",
+  "revision": 1,
+  "mappings": [
+    {
+      "external_id": "LOC01",
+      "branch_id": "LOC01",
+      "approved": true,
+      "valid_from": "2026-06-01T00:00:00Z",
+      "valid_until": "2027-06-01T00:00:00Z"
+    },
+    {
+      "external_id": "LOC02",
+      "branch_id": "LOC02",
+      "approved": true,
+      "valid_from": "2026-06-01T00:00:00Z",
+      "valid_until": "2027-06-01T00:00:00Z"
+    }
+  ]
+}

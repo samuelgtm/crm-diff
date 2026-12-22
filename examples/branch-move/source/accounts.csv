@@ -1,0 +1,4 @@
+branch_id,parent_id,company,domain,owner,postal_code
+E,ALDER,"Alder Supply, East",alder.example,East,00104
+W,ALDER,"Alder Supply, West",alder.example,West,00917
+Q,QUARRY,Quarry Lane,quarry.example,Central,00125

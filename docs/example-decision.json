@@ -1,0 +1,44 @@
+{
+  "authority": "none",
+  "checked": [
+    "Export page completeness",
+    "Population against the steward roster",
+    "Per-currency balance and held exposure"
+  ],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {
+    "currency_minor": {
+      "EUR": {
+        "eligible": 1824,
+        "held": 0,
+        "raw": 1824,
+        "residual": 0,
+        "source": 1824,
+        "unexplained_missing": 0
+      },
+      "USD": {
+        "eligible": 0,
+        "held": 4650001,
+        "raw": 4650001,
+        "residual": 0,
+        "source": 4650001,
+        "unexplained_missing": 0
+      }
+    },
+    "issues": 1,
+    "population_issues": 0,
+    "raw_totals_match": true
+  },
+  "input_sha256": "8458b45a091cb5e442c7e693328dd8dd6110088aad7b2c017862f242f8bf4dc6",
+  "mode": "example",
+  "next": "Inspect held records, missing keys and the independent site map before cutover.",
+  "owner": "Migration steward",
+  "schema": "revenue-decision/1",
+  "state": "HOLD",
+  "unchecked": [
+    "Live CRM state",
+    "Authority to move a deal"
+  ],
+  "workflow": "crm-migration-audit"
+}

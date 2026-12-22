@@ -1,0 +1,19 @@
+{
+  "workspace": "cold-fork",
+  "scope": "region1",
+  "source": "first",
+  "target": "second",
+  "cutoff": "2026-11-30T12:00:00Z",
+  "mapping_revision": 1,
+  "source_batch": "batch-first",
+  "target_batch": "batch-second",
+  "revision": "area-42",
+  "valid_from": "2026-11-01T00:00:00Z",
+  "valid_until": "2026-12-08T00:00:00Z",
+  "export_origin": "migration-run",
+  "roster_origin": "finance-book",
+  "source_pages": 1,
+  "target_pages": 1,
+  "operator": "west-review",
+  "grant_revision": 4
+}

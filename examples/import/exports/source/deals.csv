@@ -1,0 +1,4 @@
+Record ID,Associated Company IDs,Associated Contact IDs,Amount,Currency,Deal stage,Create date
+FX9001,LOC01;LOC02,PER002,"46,500.01",USD,Proposal Sent,2026-10-09T21:30:00-05:00
+FX9002,LOC02,PER009,18.24,EUR,Discovery,2026-11-07
+FX9003,LOC02,PER009,224.00,USD,Closed Won,2026-09-01

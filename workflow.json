@@ -1,0 +1,51 @@
+{
+  "authority": "none",
+  "checks": [
+    "Export page completeness",
+    "Population against the steward roster",
+    "Per-currency balance and held exposure"
+  ],
+  "commands": [
+    "python -I -B -S handoff.py --describe",
+    "python -I -B -S handoff.py --example",
+    "python -I -B -S handoff.py --init ../crm-migration-audit-input",
+    "python -I -B -S handoff.py --folder ../crm-migration-audit-input"
+  ],
+  "exits": {
+    "0": "REVIEW or successful setup",
+    "2": "INVALID",
+    "3": "HOLD",
+    "4": "UNVERIFIED"
+  },
+  "external_actions": 0,
+  "inputs": {
+    "exports/crosswalk.json": "examples/import/exports/crosswalk.json",
+    "exports/registry.json": "examples/import/exports/registry.json",
+    "exports/source/accounts.csv": "examples/import/exports/source/accounts.csv",
+    "exports/source/contacts.csv": "examples/import/exports/source/contacts.csv",
+    "exports/source/deals.csv": "examples/import/exports/source/deals.csv",
+    "exports/source/manifest.json": "examples/import/exports/source/manifest.json",
+    "exports/staged/accounts.csv": "examples/import/exports/staged/accounts.csv",
+    "exports/staged/contacts.csv": "examples/import/exports/staged/contacts.csv",
+    "exports/staged/deals.csv": "examples/import/exports/staged/deals.csv",
+    "exports/staged/manifest.json": "examples/import/exports/staged/manifest.json",
+    "map.json": "examples/import/map.json",
+    "steward/roster.json": "examples/import/steward/roster.json"
+  },
+  "not_checked": [
+    "Live CRM state",
+    "Authority to move a deal"
+  ],
+  "output": "docs/decision.schema.json",
+  "parameters": {},
+  "purpose": "Decide whether a paired CRM export can go to cutover review.",
+  "recovery": "Request complete source and staged pages and a fresh roster. Reconcile each currency before proceeding.",
+  "reviewer": "Migration steward",
+  "runtime": "Python 3.12",
+  "save": "Append --save PATH to --example or --folder. Requires a new private .json file outside this project.",
+  "schema": "revenue-workflow/1",
+  "scope": "local-only",
+  "telemetry": false,
+  "version": "0.3.0",
+  "workflow": "crm-migration-audit"
+}

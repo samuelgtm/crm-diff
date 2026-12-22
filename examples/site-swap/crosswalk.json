@@ -1,0 +1,37 @@
+{
+  "schema": "branch-map/1",
+  "workspace": "fictional-sites",
+  "source": "book",
+  "target": "import",
+  "revision": 3,
+  "mappings": [
+    {
+      "external_id": "ash",
+      "branch_id": "birch",
+      "approved": true,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z"
+    },
+    {
+      "external_id": "birch",
+      "branch_id": "ash",
+      "approved": true,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z"
+    },
+    {
+      "external_id": "cedar",
+      "branch_id": "cedar",
+      "approved": true,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z"
+    },
+    {
+      "external_id": "dune",
+      "branch_id": "dune",
+      "approved": true,
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z"
+    }
+  ]
+}

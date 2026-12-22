@@ -1,0 +1,5 @@
+branch_id,parent_id,company,domain,owner,postal_code
+ash,pair1,Yard 1,pair1.example,north,00001
+birch,pair1,Yard 2,pair1.example,south,00002
+cedar,pair2,Yard 3,pair2.example,east,00003
+dune,pair2,Yard 4,pair2.example,west,00004

@@ -1,0 +1,13 @@
+{
+  "schema": "site-register/1",
+  "owner": "territory-control",
+  "workspace": "cold-fork",
+  "cutoff": "2026-11-30T12:00:00Z",
+  "source": "first",
+  "target": "second",
+  "revision": "area-42",
+  "bindings": {
+    "LOC01": "LOC01",
+    "LOC02": "LOC02"
+  }
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="477" viewBox="0 0 940 477" role="img" aria-label="East has $18,000 and West $12,000 before import. The staged export assigns all $30,000 to West. D7 accounts for the $18,000 on hold.">
+<title>Same $30,000 total. A different owner.</title><desc>East has $18,000 and West $12,000 before import. The staged export assigns all $30,000 to West. D7 accounts for the $18,000 on hold.</desc>
+<rect width="940" height="477" rx="12" fill="#f3f6fb"/>
+<g transform="translate(44 0)" aria-hidden="true" style="font-variant-numeric:tabular-nums"><path d="M0 31L22 31" fill="none" stroke="#224fca" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="36" fill="#224fca" font-family="ui-monospace,Consolas,Liberation Mono,monospace" font-size="15" font-weight="600" text-anchor="start">PIPELINE OWNERSHIP</text>
+<text x="852" y="36" fill="#50627a" font-family="ui-monospace,Consolas,Liberation Mono,monospace" font-size="14" font-weight="600" text-anchor="end">FICTIONAL CASE</text>
+<text x="0" y="87" fill="#102740" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="35" font-weight="700" text-anchor="start">Same $30,000 total. A different owner.</text>
+<path d="M0 108L852 108" fill="none" stroke="#cad4e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 126)">
+<text x="0" y="18" fill="#50627a" font-family="ui-monospace,Consolas,Liberation Mono,monospace" font-size="15" font-weight="600" text-anchor="start">BEFORE IMPORT</text>
+<text x="852" y="18" fill="#50627a" font-family="ui-monospace,Consolas,Liberation Mono,monospace" font-size="15" font-weight="600" text-anchor="end">STAGED IN WEST</text>
+<text x="0" y="52" fill="#102740" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="26" font-weight="700" text-anchor="start">$30,000</text>
+<text x="852" y="52" fill="#102740" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="26" font-weight="700" text-anchor="end">$30,000</text>
+<path d="M8 85 C340.8 85 511.2 119 844 119 v88.2 C511.2 207.2 340.8 173.2 8 173.2 Z" fill="#224fca" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="0.15"/>
+<rect x="0" y="85" width="8" height="88.2" rx="2" fill="#224fca" stroke="none" stroke-width="1"/>
+<rect x="844" y="119" width="8" height="88.2" rx="2" fill="#224fca" stroke="none" stroke-width="1"/>
+<text x="18" y="134.1" fill="#224fca" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="18" font-weight="650" text-anchor="start">East  $18,000</text>
+<text x="834" y="168.1" fill="#224fca" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="18" font-weight="700" text-anchor="end">D7 on hold</text>
+<path d="M8 198.2 C340.8 198.2 511.2 207.2 844 207.2 v58.8 C511.2 266 340.8 257 8 257 Z" fill="#50627a" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" opacity="0.09"/>
+<rect x="0" y="198.2" width="8" height="58.8" rx="2" fill="#50627a" stroke="none" stroke-width="1"/>
+<rect x="844" y="207.2" width="8" height="58.8" rx="2" fill="#50627a" stroke="none" stroke-width="1"/>
+<text x="18" y="232.6" fill="#50627a" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="18" font-weight="650" text-anchor="start">West  $12,000</text>
+<text x="834" y="241.6" fill="#50627a" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="18" font-weight="700" text-anchor="end">Matched</text>
+<path d="M511.2 130L443.04 86" fill="none" stroke="#224fca" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="511.2" cy="130" r="4" fill="#224fca" stroke="none" stroke-width="2"/>
+<text x="438.04" y="78" fill="#224fca" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="18" font-weight="700" text-anchor="middle">$18,000 moves</text>
+</g>
+<path d="M0 423L852 423" fill="none" stroke="#cad4e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="0" y="452" fill="#50627a" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="16" font-weight="500" text-anchor="start">East lost the full value of D7 in staging. West can account for only $12,000 as matched.</text></g>
+</svg>

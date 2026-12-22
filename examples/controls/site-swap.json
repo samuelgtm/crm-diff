@@ -1,0 +1,34 @@
+{
+  "schema": "site-control/1",
+  "purpose": "territory-review",
+  "owner": "territory-control",
+  "workspace": "fictional-sites",
+  "scope": "two-pairs",
+  "source": "book",
+  "target": "import",
+  "source_batch": "book-2",
+  "target_batch": "staged-2",
+  "cutoff": "2026-06-30T23:59:59Z",
+  "mapping_revision": 3,
+  "revision": "sites-2",
+  "valid_from": "2026-06-01T00:00:00Z",
+  "valid_until": "2026-07-02T00:00:00Z",
+  "bindings": {
+    "ash": "ash",
+    "birch": "birch",
+    "cedar": "cedar",
+    "dune": "dune"
+  },
+  "population": {
+    "T1": ["ash", "USD", 100],
+    "T2": ["birch", "USD", 200],
+    "T3": ["birch", "USD", 300],
+    "T4": ["cedar", "USD", 400],
+    "T5": ["cedar", "USD", 500],
+    "T6": ["cedar", "USD", 600],
+    "T7": ["dune", "USD", 700],
+    "T8": ["dune", "USD", 800],
+    "T9": ["dune", "USD", 900],
+    "T10": ["dune", "USD", 1000]
+  }
+}

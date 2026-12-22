@@ -1,0 +1,19 @@
+{
+  "schema": "correction/1",
+  "workspace": "north-demo",
+  "event_id": "review-017",
+  "snapshot": "32bbea1bd7d81514558a97d9ae051bf5719e63a4fc9feef243ef364084ea6524",
+  "crosswalk_revision": 3,
+  "policy": "branch-policy/1",
+  "expected_revision": 0,
+  "deal": "D7",
+  "from_branch": "W",
+  "to_branch": "E",
+  "action": "correct",
+  "restore_event": null,
+  "reviewer": "reviewer-east",
+  "reason": "Contact P1 and approved mapping E agree.",
+  "reviewed_at": "2026-07-01T09:00:00Z",
+  "expires_at": "2026-07-02T09:00:00Z",
+  "approved": true
+}

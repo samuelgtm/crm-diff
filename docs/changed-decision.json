@@ -1,0 +1,18 @@
+{
+  "authority": "none",
+  "checked": [],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {},
+  "mode": "supplied",
+  "next": "Request complete source and staged pages and a fresh roster. Reconcile each currency before proceeding.",
+  "owner": "Migration steward",
+  "reason": "MISSING_OR_LINKED_FILE",
+  "schema": "revenue-decision/1",
+  "state": "UNVERIFIED",
+  "unchecked": [
+    "Live CRM state",
+    "Authority to move a deal"
+  ],
+  "workflow": "crm-migration-audit"
+}

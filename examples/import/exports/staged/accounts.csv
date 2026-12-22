@@ -1,0 +1,3 @@
+Id,ParentId,Name,Website,OwnerId,BillingPostalCode
+LOC01,REG1,"North, Depot",depot.example,team-a,00105
+LOC02,REG1,South Depot,depot.example,team-b,00109

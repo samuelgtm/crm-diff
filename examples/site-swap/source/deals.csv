@@ -1,0 +1,11 @@
+deal_id,branch_id,contact_id,amount,currency,stage,opened_on
+T1,ash,P1,1.00,USD,open,2026-06-10
+T2,birch,P2,2.00,USD,open,2026-06-10
+T3,birch,P2,3.00,USD,open,2026-06-10
+T4,cedar,P3,4.00,USD,open,2026-06-10
+T5,cedar,P3,5.00,USD,open,2026-06-10
+T6,cedar,P3,6.00,USD,open,2026-06-10
+T7,dune,P4,7.00,USD,open,2026-06-10
+T8,dune,P4,8.00,USD,open,2026-06-10
+T9,dune,P4,9.00,USD,open,2026-06-10
+T10,dune,P4,10.00,USD,open,2026-06-10

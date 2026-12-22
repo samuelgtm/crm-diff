@@ -1,0 +1,4 @@
+deal,branch,currency,cents,reviewer,due
+FX9001,LOC01,USD,4650001,west-review,2026-12-01T15:00:00Z
+FX9002,LOC02,EUR,1824,west-review,2026-12-01T16:00:00Z
+FX9003,LOC02,USD,22400,,

@@ -1,0 +1,85 @@
+body{font-family:Geist,Arial,sans-serif;font-weight:420;letter-spacing:-.009em;font-variant-numeric:tabular-nums;text-rendering:optimizeLegibility}
+button,input,select,textarea{font-family:Geist,Arial,sans-serif}
+a{text-underline-offset:.19em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #845113;outline-offset:3px}
+h1,h2,h3{font-weight:540;letter-spacing:-.028em;text-wrap:balance}
+strong,b{font-weight:605}
+code,pre,kbd,button span,.eyebrow,.source,.label,.slot,.cap{font-family:"IBM Plex Mono",Consolas,monospace}
+pre,code{font-weight:500}
+pre{tab-size:2}
+body.manual,body.worked[data-id]{--ink:#0e142a;--paper:#fff;--sub:#525d64;--soft:#f1f4f3;--rule:#d5dcd9;--link:#163fff;--accent:#086352;--focus:#845113;--night:#0e142a;--mark:#91a9ff;--other:#ffd293}
+.manual aside a{font-weight:450}
+.manual nav a[aria-current="page"]{font-weight:570}
+.manual article h1:not(:has(picture)){font:445 clamp(36px,5vw,58px)/1.04 Newsreader,Georgia,serif;letter-spacing:-.018em}
+.manual article h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.03em}
+.manual td,.manual th{overflow-wrap:anywhere}
+.manual picture,.manual img,.worked picture,.worked img{max-width:100%;height:auto;display:block}
+.manual article picture,.manual article picture>img{width:100%}
+.manual article picture{background:white}
+.manual article h1:has(picture){margin:0 0 1.1rem;line-height:0}
+.manual .head a:first-child{font-size:21px;font-weight:560;letter-spacing:-.035em}
+.worked .showcase h1{line-height:0}
+.worked .showcase img{width:min(100%,950px);margin-inline:auto}
+.worked header{font-size:14px}
+.worked .showcase{margin:0 auto 14px}
+.worked button span,.worked .source,.worked .eyebrow{font-family:"IBM Plex Mono",Consolas,monospace;font-weight:500}
+.worked nav button{font-weight:545}
+.worked h2,.scenario h1,.scenario h2{font-weight:545}
+body.scenario{--ink:#163fff!important;background:white;color:#0e142a}
+.scenario nav{border-bottom:1px solid #d5dcd9}.scenario nav b{font-size:18px;font-weight:550;letter-spacing:-.03em}
+.scenario #grid{border-top:1px solid #d5dcd9}
+.scenario #number{font-weight:520;letter-spacing:-.038em;overflow-wrap:anywhere}
+.scenario #finding{background:#f1f4f3}
+.scenario h3,.scenario summary{font:500 13px/1.55 "IBM Plex Mono",Consolas,monospace}
+.scenario #steps button,.scenario #answers button{border-radius:2px}
+.scenario pre,.library pre{background:#0e142a;color:#ebf0ff;border-radius:2px;overflow-wrap:anywhere}
+body.library,body.casebook{color:#0e142a;background:white}
+.library nav{border-color:#d5dcd9}.library nav b{font-size:19px;font-weight:560;letter-spacing:-.04em}
+.library a,.casebook a{color:#163fff}
+.library h1,.casebook h1{font:445 clamp(46px,5.2vw,78px)/1.03 Newsreader,Georgia,serif;letter-spacing:-.024em;margin:0}
+.library .intro-library{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:5%;padding:25px 0 32px}
+.library .intro-library img{width:100%;height:auto}
+.library header p{font-size:clamp(16px,1.3vw,20px);line-height:1.48;color:#525d64;max-width:57ch;margin:14px 0 0}
+.library label,.library small,.library .eyebrow,.library h3,.casebook small,.casebook .label{font:500 13px/1.5 "IBM Plex Mono",Consolas,monospace;letter-spacing:.026em}
+.library #filters{grid-template-columns:1.55fr 1fr 1fr .85fr auto}
+.library #filters label{min-width:0}
+.library #filters label>*{font:425 15px/1.5 Geist,Arial,sans-serif}
+.library #list,.library #card,.library #filters>*:not(label),.library #filters label>*{border-radius:2px}
+.library #card,.library #list{border-color:#c7d1cf}
+.library #list button[aria-pressed=true]{background:#163fff}
+.library #list span{font-family:Geist,Arial,sans-serif}
+.library #route{padding:24px clamp(16px,3.5vw,38px);background:#f1f4f3;margin:0 0 24px}
+.library #route h2{font-size:clamp(22px,2.5vw,30px)}
+.library #route p{margin:5px 0}
+.library #route pre{margin:14px 0}
+.library #reset{background:#0e142a}
+.library #results{font-weight:505}
+.library #card h2{font-weight:545;margin:12px 0}
+.library #card .eyebrow{color:#163fff}
+.library #card pre,.library #route pre{white-space:pre-wrap;font:500 14px/1.65 "IBM Plex Mono",Consolas,monospace}
+.library #card h3{color:#525d64;font-size:13px}
+.casebook{--deep:#163fff!important;--hot:#a43632!important}
+.casebook #panel{background:#0e142a}
+.casebook .label,.casebook #value{color:#fff}
+.casebook main>div:first-child{margin-top:0!important}
+.casebook .opening{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:5%;margin:0 auto 12px;padding:30px 0 12px}
+.casebook .opening img{width:100%;height:auto}
+.casebook .opening h1{margin:12px 0 22px}
+.casebook #value{font-weight:510;letter-spacing:-.034em;font-variant-numeric:tabular-nums}
+@media(max-width:980px){.library #filters{grid-template-columns:1fr 1fr}.library #filters label:first-child{grid-column:1/-1}.library #reset{grid-column:auto}}
+@media(max-width:700px){.library .intro-library,.casebook .opening{grid-template-columns:1fr;gap:14px}.library .intro-library img,.casebook .opening img{width:min(98%,365px);margin:0 auto;max-height:152px;object-fit:contain}.library .intro-library{padding:24px 0}.library h1,.casebook h1{font-size:42px}.library nav b{font-size:17px}.library #list{max-height:35vh}.library #filters label>*{padding:8px}.worked .showcase{margin:0 0 4px}.casebook .opening p{margin:0}}
+@media(prefers-color-scheme:dark){body.manual{--paper:#0e142a;--ink:#fff;--sub:#c7d1dd;--soft:#1c273d;--rule:#394461;--link:#a9baff;--accent:#9dd6c6;--focus:#ffbd8d}}
+@media print{body.manual,body.library{background:white;color:#0e142a}.library #list,.library #filters{display:none}.library #panes{display:block}}
+
+.library #fields{border-block:1px solid #d5dcd9;padding:12px 0;margin:14px 0 8px;line-height:1.5;font-size:15px}
+.library #fields summary{cursor:pointer;font-weight:510;color:#163fff}
+.library #fields #table-list{margin-top:14px}.library #fields p{margin:10px 0}
+.library #reasoning #ask{font-weight:515;font-size:19px;line-height:1.29}
+.library #reasoning p{margin:0 0 10px}
+.library #reasoning #metrics{font:500 13px/1.6 "IBM Plex Mono",Consolas,monospace;color:#525d64}
+.library #card #command{white-space:pre-wrap;overflow-wrap:anywhere}
+.casebook #panel{--hot:#adc2ff;color:white;border-radius:2px}
+.casebook #panel #val{color:#bbceff;font-weight:530;letter-spacing:-.04em}
+.casebook #ribbon i{background:#697a9c}
+.casebook #ribbon i:last-child{background:#b7cdff}

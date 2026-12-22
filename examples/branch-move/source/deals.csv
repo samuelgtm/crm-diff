@@ -1,0 +1,3 @@
+deal_id,branch_id,contact_id,amount,currency,stage,opened_on
+D7,E,P1,18000.00,USD,open,2026-06-03
+D8,W,P3,12000.00,USD,open,2026-06-11

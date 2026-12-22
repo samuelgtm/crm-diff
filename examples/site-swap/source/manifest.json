@@ -1,0 +1,22 @@
+{
+  "schema": "snapshot/1",
+  "workspace": "fictional-sites",
+  "source": "book",
+  "batch": "book-2",
+  "cutoff": "2026-06-30T23:59:59Z",
+  "timezone": "UTC",
+  "currency_scale": 2,
+  "scope": "two-pairs",
+  "population": "full",
+  "pages": {
+    "expected": 1,
+    "received": 1,
+    "complete": true
+  },
+  "counts": {
+    "accounts": 4,
+    "contacts": 4,
+    "deals": 10
+  },
+  "mapping_revision": 3
+}

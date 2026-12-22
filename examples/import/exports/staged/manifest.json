@@ -1,0 +1,22 @@
+{
+  "schema": "snapshot/1",
+  "workspace": "cold-fork",
+  "source": "second",
+  "batch": "batch-second",
+  "cutoff": "2026-11-30T12:00:00Z",
+  "timezone": "UTC",
+  "currency_scale": 2,
+  "scope": "region1",
+  "population": "full",
+  "pages": {
+    "expected": 1,
+    "received": 1,
+    "complete": true
+  },
+  "counts": {
+    "accounts": 2,
+    "contacts": 2,
+    "deals": 3
+  },
+  "mapping_revision": 1
+}

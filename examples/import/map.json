@@ -1,0 +1,89 @@
+{
+  "schema": "export-map/1",
+  "revision": 1,
+  "confirmed": true,
+  "source": {
+    "columns": {
+      "accounts": {
+        "branch_id": "Record ID",
+        "parent_id": "Parent Company ID",
+        "company": "Company name",
+        "domain": "Company domain name",
+        "owner": "Company owner ID",
+        "postal_code": "Postal code"
+      },
+      "contacts": {
+        "contact_id": "Record ID",
+        "branch_id": "Associated Company IDs"
+      },
+      "deals": {
+        "deal_id": "Record ID",
+        "branch_id": "Associated Company IDs",
+        "contact_id": "Associated Contact IDs",
+        "amount": "Amount",
+        "currency": "Currency",
+        "stage": "Deal stage",
+        "opened_on": "Create date"
+      }
+    },
+    "stages": {
+      "open": "open",
+      "won": "won",
+      "lost": "lost",
+      "Discovery": "open",
+      "Proposal": "open",
+      "Proposal sent": "open",
+      "Negotiation": "open",
+      "Closed Won": "won",
+      "Closed Lost": "lost",
+      "closedwon": "won",
+      "closedlost": "lost",
+      "contractsent": "open"
+    },
+    "decimal": ".",
+    "grouping": ",",
+    "utc_offset": null
+  },
+  "staged": {
+    "columns": {
+      "accounts": {
+        "branch_id": "Id",
+        "parent_id": "ParentId",
+        "company": "Name",
+        "domain": "Website",
+        "owner": "OwnerId",
+        "postal_code": "BillingPostalCode"
+      },
+      "contacts": {
+        "contact_id": "Id",
+        "branch_id": "AccountId"
+      },
+      "deals": {
+        "deal_id": "Id",
+        "branch_id": "AccountId",
+        "contact_id": "PrimaryContactId",
+        "amount": "Amount",
+        "currency": "CurrencyIsoCode",
+        "stage": "StageName",
+        "opened_on": "CreatedDate"
+      }
+    },
+    "stages": {
+      "open": "open",
+      "won": "won",
+      "lost": "lost",
+      "Discovery": "open",
+      "Proposal": "open",
+      "Proposal sent": "open",
+      "Negotiation": "open",
+      "Closed Won": "won",
+      "Closed Lost": "lost",
+      "closedwon": "won",
+      "closedlost": "lost",
+      "contractsent": "open"
+    },
+    "decimal": ".",
+    "grouping": ",",
+    "utc_offset": null
+  }
+}

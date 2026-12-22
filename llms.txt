@@ -1,0 +1,12 @@
+# CRM Reconcile
+
+> Decide whether a paired CRM export can go to cutover review.
+
+## Local use
+
+- [Operating contract](workflow.json) lists files, parameters, commands and outcomes.
+- [Private input guide](docs/bring-your-data.md) explains how to replace the fictional example.
+- [Decision output](docs/decision.schema.json) describes the result.
+- [Use and reporting](SECURITY.md) gives the privacy boundary.
+
+Run python -I -B -S handoff.py --example from the complete repository root. The program makes no external calls. The result has no authority. Never signal success on missing input, a business hold or an unverified source. A person must review each proposed change.

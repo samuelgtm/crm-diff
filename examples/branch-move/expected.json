@@ -1,0 +1,28 @@
+{
+  "case": "branch-move/1",
+  "counts": {
+    "accounts": 3,
+    "contacts": 5,
+    "deals": 2
+  },
+  "wrong_edges": [
+    [
+      "D7",
+      "E",
+      "W",
+      1800000
+    ]
+  ],
+  "naive_owner_cents": {
+    "East": 0,
+    "West": 3000000
+  },
+  "raw_cents": 3000000,
+  "eligible_cents": 1200000,
+  "held_cents": 1800000,
+  "after_owner_cents": {
+    "East": 1800000,
+    "West": 1200000
+  },
+  "additional_changes": 0
+}
