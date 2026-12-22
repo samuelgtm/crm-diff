@@ -22,7 +22,7 @@ Review the [alias map and primary choices](../examples/import/steward/roster.jso
 Keep source files immutable. Use new, access-controlled working directories outside this checkout. Replace `PRIVATE` in the commands with the absolute directory. Quote paths that contain spaces. The following creates a **draft** field map in an existing parent.
 
 ```sh
-python -B -m crm_reconcile.prepare --template hubspot salesforce --out PRIVATE/field-map.json
+python -B -m crm_reconcile.prepare --template record-labels object-fields --out PRIVATE/field-map.json
 ```
 
 | Data | Source heading | Staged heading | Confirm before use |
@@ -33,7 +33,7 @@ python -B -m crm_reconcile.prepare --template hubspot salesforce --out PRIVATE/f
 | Money | Amount and Currency | Amount and CurrencyIsoCode | Set decimal and grouping marks. Never infer currency from punctuation. |
 | Stage clock | Deal stage and Create date | StageName and CreatedDate | Map the stage and normalize the source timezone explicitly. |
 
-A template describes file shapes, not a connected provider. Confirm the mapping revision, scope, batches, extract time, complete page counts, unique IDs and approved site register with the two data owners. Then follow [the full procedure](private-import.md#prepare-the-stewards-files-independently).
+Choose `record-labels` for headings such as `Record ID` and `object-fields` for fields such as `AccountId`. A template only suggests a starting map. Confirm the mapping revision, scope, batches, extract time, complete page counts, unique IDs and approved site register with the two data owners. Then follow [the full procedure](private-import.md#prepare-the-stewards-files-independently).
 
 ## What to do when the check stops
 

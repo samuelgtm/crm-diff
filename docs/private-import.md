@@ -18,8 +18,16 @@ The last command uses the actual reference in the shipped example. With differen
 
 ## Make your own inputs
 
+Choose a starting map from the actual header row. In the current branch the template arguments describe the file shape. If you copied a command from the 0.3.0 archive, select the equivalent argument below. Existing saved field maps keep the same format.
+
+| Header pattern | Template argument |
+| --- | --- |
+| `Record ID`, `Associated Company IDs` and `Deal stage` | `record-labels` |
+| `Id`, `AccountId` and `StageName` | `object-fields` |
+
+
 1. Copy the [folder structure](../examples/import). Export accounts, contacts and opportunities as UTF-8 CSV for both source and staged versions. Each side requires a [manifest](../examples/import/exports/source/manifest.json) with the actual full population, counts, pages, workspace, scope, UTC cutoff, batch, scale and mapping revision. Export at the same cut. Use a consistent two-place currency for each deal. A single amount without a currency cannot be admitted.
-2. Generate a draft with `python -B -m crm_reconcile.prepare --template hubspot salesforce --out PRIVATE/map.json`. Either position may use either profile. Replace the suggested headings with the actual headers, including custom IDs and primary contact fields. The [confirmed map](../examples/import/map.json) also maps stage labels, decimal and grouping marks and an optional fixed offset in minutes. Prefer ISO timestamps with explicit offsets, especially over clock changes. Confirm the interpretation with the CRM owner. Set `confirmed` to true and keep the versioned file for the next compatible run.
+2. Generate a draft with `python -B -m crm_reconcile.prepare --template record-labels object-fields --out PRIVATE/map.json`. Either position may use either profile. Replace the suggested headings with the actual headers, including custom IDs and primary contact fields. The [confirmed map](../examples/import/map.json) also maps stage labels, decimal and grouping marks and an optional fixed offset in minutes. Prefer ISO timestamps with explicit offsets, especially over clock changes. Confirm the interpretation with the CRM owner. Set `confirmed` to true and keep the versioned file for the next compatible run.
 3. If your team already maintains a compatible local mapping, an optional `--source-graph FILE` or `--staged-graph FILE` with the template reads a permitted `mg.crm-import/1` profile for deal columns and stage codes. Review all other fields. Never use a matching name or parent alone as site authority.
 4. Create a draft branch crosswalk with `python -B -m crm_reconcile.prepare --draft-crosswalk --exports PRIVATE/exports --map PRIVATE/map.json --out PRIVATE/draft.json`. Each external key starts unapproved. A territory steward supplies target branch IDs, approval flags and validity intervals. Keep the approved [crosswalk](../examples/import/exports/crosswalk.json) and the separate claimed [site register](../examples/import/exports/registry.json) in the export root. Either can conflict with the independent authority.
 5. Have the control owner supply the roster and rights below. Repeat the prepare command with the new paths. Read record number 1 as the header and 0 as a file or control problem. Follow each suggested repair. The diagnostic lists up to 100 issues and omits the original cell contents. Ambiguous links, incomplete pages and missing independent IDs produce no usable book. Use a fresh output path after repair. Preserve `receipt.json` and `preparation.json` together.

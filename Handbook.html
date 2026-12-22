@@ -33,35 +33,124 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 [hidden],.mobile{display:none!important}
 @media(max-width:920px){.layout{grid-template-columns:1fr;padding-top:16px;gap:12px;margin:auto;max-width:820px}.mobile{display:block!important}aside{position:static;max-height:none;padding:0;overflow:visible}.enhanced aside:not(.open) .contents{display:none}body{font-size:16px}pre{padding:14px}nav a{min-height:42px}.head a:first-child{font-size:17px}.head{gap:6px 14px}.head a:last-child{font-size:14px}}
 @media print{aside,header,.raw{display:none}.layout{display:block}article{break-after:page}pre{color:black;background:white}}
-</style><link rel="stylesheet" href="docs/design/fonts.css"><link rel="stylesheet" href="docs/design/theme.css"></head>
-<body class="manual"><header><div class="head"><a href="#doc-readme">CRM Diff</a><a href="Review.html">Explore the case</a></div></header>
+</style><link rel="stylesheet" href="docs/design/fonts.css"><link rel="stylesheet" href="docs/design/theme.css"><style>
+.manual .head,.manual .layout{max-width:1320px}
+.manual header{background:var(--paper)}
+.manual .head{min-height:74px}
+.manual .head a:first-child{letter-spacing:-.035em;font-weight:610}
+.manual .head a:last-child{font-size:15px;font-weight:540;text-decoration:underline;text-underline-offset:4px}
+.manual aside nav{border-top:1px solid var(--rule);padding-top:10px}
+.manual aside a,.manual input,.manual button,.manual select{border-radius:2px}
+.manual aside a[aria-current=page]{color:var(--link);background:#edf1ff;box-shadow:inset 2px 0 var(--link)}
+.manual aside a:hover{color:var(--link)}
+.manual aside input{padding-inline:12px}
+.manual aside label{font-size:14px;font-weight:580}
+.manual .head .identity{display:flex;gap:14px;align-items:baseline}
+.manual .kind{font:490 12px/1.4 Consolas,monospace;letter-spacing:.05em;color:var(--link)}
+.manual article .raw{padding-top:22px;margin-top:44px}
+.manual main{max-width:930px}
+.manual article h2{margin-top:1.55em;line-height:1.2;font-weight:540}
+.manual article h1:has(picture){border-bottom:1px solid var(--rule);margin-bottom:24px}
+.manual article h1:has(picture)+p{font-size:clamp(17px,1.4vw,20px);line-height:1.48;letter-spacing:-.015em}
+.manual article p{max-width:80ch}
+.manual article h1:has(picture)+p+p{font-size:.95em}
+.manual a{text-decoration-color:#8299ff;overflow-wrap:anywhere}
+.manual a:hover{text-decoration-color:currentColor}
+.manual .jump{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:15px;padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:20px}
+.manual .jump span{font:500 13px/1.25 Consolas,monospace;letter-spacing:.03em;color:var(--sub)}
+.manual select{font:480 15px/1.35 Geist,Arial,sans-serif;background:var(--paper);color:var(--link);width:100%;max-width:100%;min-width:0;min-height:39px;padding:5px 10px;border:1px solid var(--rule);cursor:pointer}
+.manual table{border:0;font-size:clamp(15px,1.2vw,16px);line-height:1.47}
+.manual td,.manual th{border:0;border-bottom:1px solid var(--rule);padding:13px 15px 13px 9px}
+.manual th{font-weight:580;background:var(--soft);border-top:1px solid var(--rule)}
+.manual td:first-child{font-weight:550}
+.manual th:first-child,.manual td:first-child{padding-left:12px}
+.manual td a{font-weight:500}
+.manual tbody tr:hover{background:#f6f8ff}
+.manual .table{margin:22px 0}
+.manual article pre{background:#0e142a;color:#f1f4ff;border-radius:2px;font-size:14px;padding:18px 22px;line-height:1.65}
+.manual article picture{margin-block:24px}
+.manual article figure{margin:1.45em 0 1.8em}
+.manual article figure picture{margin:0}
+.manual figcaption{color:var(--sub);font:440 15px/1.45 Geist,Arial,sans-serif;border-left:2px solid var(--link);margin:13px 1px 0;padding-left:12px}
+.manual article h1 picture{margin:0}
+.manual article picture img{border-radius:0}
+.manual article p code{font-size:.85em}
+.manual a[target=_blank]:after{content:" ↗";font-size:.85em}
+@media (max-width:920px){
+.manual .head{min-height:60px}
+.manual .layout{gap:12px}
+.manual .head .identity{gap:10px}
+.manual .head a:last-child{font-size:14px}
+.manual aside button{width:100%;text-align:left;font-weight:530}
+.manual aside button:after{content:" +";float:right}
+.manual aside button[aria-expanded=true]:after{content:" −"}
+.manual nav{max-height:54dvh;overflow:auto}
+.manual .jump{border:0;padding:0;margin-bottom:14px}
+.manual .jump select{font-size:16px;min-height:44px}
+.manual .jump span{font-size:12px}
+.manual table{font-size:15px}
+.manual aside .contents{margin-top:14px}
+}
+@media(max-width:660px){
+.manual .head .kind{display:none}
+.manual .head a:first-child{font-size:18px}
+.manual .head a:last-child{font-size:13px}
+.manual article h2{font-size:23px}
+.manual h1{hyphens:auto}
+.manual .intro-table table,.manual .intro-table tbody,.manual .intro-table tr{display:block;width:100%}
+.manual .intro-table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.manual .intro-table td,.manual .intro-table td:first-child{display:block;min-width:0;border:0;padding:3px 0}
+.manual .intro-table tr{border-bottom:1px solid var(--rule);padding:11px 0}
+.manual .intro-table tr:first-child{border-top:1px solid var(--rule)}
+.manual .intro-table td:first-child{font-size:17px;font-weight:600}
+.manual .intro-table td:last-child{padding-bottom:7px}
+.manual article pre{font-size:13px;padding:14px}
+.manual .intro-table{margin-top:20px}
+}
+@media print{.manual .jump{display:none}.manual article pre{background:transparent;color:#000}}
+</style></head>
+<body class="manual"><header><div class="head"><div class="identity"><a href="#doc-readme">CRM Diff</a><span class="kind">FIELD GUIDE</span></div><a href="Review.html">Explore the case</a></div></header>
 <div class="layout"><aside><button class="mobile" aria-expanded="false" aria-controls="contents">Find a guide</button><div id="contents" class="contents">
 <label for="find">Search this handbook</label><input id="find" type="search" autocomplete="off" placeholder="Topic or field name">
 <nav aria-label="Handbook"><a href="#doc-readme">Overview</a>
+<a href="#doc-docs--bring-your-data">Use your data</a>
 <a href="#doc-docs--operator-guide">Operator guide</a>
 <a href="#doc-reference">From a balanced export to a reviewed correction</a>
-<a href="#doc-docs--bring-your-data">Bring your own data</a>
 <a href="#doc-docs--decision-note">Can we switch off the old CRM?</a>
 <a href="#doc-docs--decisions--branch-identity">A branch is the unit of assignment</a>
 <a href="#doc-docs--decisions--ingestion">A column label must be enough to defend the match</a>
 <a href="#doc-docs--decisions--review-units">Review a cause once, check every link</a>
-<a href="#doc-docs--design--readme">Type and illustrations</a>
+<a href="#doc-docs--design--readme">CRM Diff illustrations</a>
 <a href="#doc-docs--operations">Local review and recovery</a>
 <a href="#doc-docs--private-import">Review a branch change from two exports</a>
 <a href="#doc-docs--walkthrough">Trace the $18,000 movement to a single changed relationship</a>
 <a href="#doc-contributing">Report a discrepancy</a>
 <a href="#doc-security">Safe use</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
-<main><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="CRM Diff · A balanced $30,000 migration still puts $18,000 on the wrong branch. Fictional example."></picture></h1>
-<p><a href="#doc-readme___try-the-migration"><strong>Start here</strong></a>   ·   <a href="#doc-docs--decision-note">Compare two decisions</a>   ·   <a href="#doc-docs--bring-your-data">Use your data</a>   ·   <a href="#doc-docs--operator-guide">Operator guide</a>   ·   <a href="#doc-docs--private-import">Import guide</a>   ·   <a href="Review.html">Offline walkthrough</a></p>
-<p><strong>A $30,000 migration balanced to the cent. One $18,000 opportunity still landed at the wrong branch.</strong> The export moved the deal to West and left its contact in East. Find the broken relationship before a rep acts on it.</p>
+<main><label id="section-nav" class="jump" hidden><span>ON THIS PAGE</span><select aria-label="Jump to section"></select></label><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="CRM Diff · Find deals that moved to the wrong office during a CRM migration."></picture></h1>
+<p><strong>Before you switch CRMs, prove each opportunity still belongs to the right office.</strong> A shared domain can join two branches incorrectly while row counts, deal values and currencies all reconcile.</p>
+<p><a href="#doc-readme___use-your-own-data"><strong>Use your data</strong></a>   ·   <a href="docs/example-decision.json">Output JSON</a>   ·   <a href="#doc-docs--private-import">Map the columns</a>   ·   <a href="crm_reconcile/identity.py">Identity logic</a></p>
+<div class="table intro-table" tabindex="0"><table><thead><tr><th>Currency controls before cutover</th><th>What to expect</th></tr></thead><tbody><tr><td><strong>Bring</strong></td><td>Source and staged exports of accounts, contacts and deals, plus a site crosswalk and a separately prepared roster.</td></tr><tr><td><strong>Read</strong></td><td>Amounts eligible for cutover, disputed records and unexplained gaps by currency.</td></tr><tr><td><strong>Migration steward</strong></td><td>Have the migration owner resolve each site conflict. Reconcile a second export before moving ownership.</td></tr></tbody></table></div>
+<h2 id="doc-readme___where-the-18000-moved">Where the $18,000 moved</h2>
+<p>The fictional import balances at $30,000. One $18,000 opportunity moved to the wrong office. The contact stayed in East while the staged deal moved to West.</p>
+<figure data-picture aria-labelledby="fig-1"><picture>  <source media="(max-width: 640px)" srcset="docs/decision-small.svg">  <img src="docs/decision.svg" width="940" alt="East moves from $18,000 to zero. West moves from $12,000 to $30,000 with $18,000 held. Fictional example."></picture><figcaption id="fig-1">D7 changed site. A total of $30,000 on each side says nothing about its owner.</figcaption></figure>
+<p><a href="Review.html">Open Review.html locally to compare three decisions</a> · <a href="docs/result.json">Inspect the numbers</a></p>
+<p>Open <a href="docs/explore.html">the branch comparison</a> locally to trace D7. Compare the <a href="examples/branch-move/source/deals.csv">original</a> and <a href="examples/branch-move/staged/deals.csv">staged</a> rows. The amount matches. The branch key changes from E to W. West can account for $12,000. Hold the other $18,000 until the territory steward checks the approved site and primary contact.</p>
+<h2 id="doc-readme___use-your-own-data">Use your own data</h2>
+<p>Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.</p>
+<pre><code>python -I -B -S handoff.py --init ../crm-migration-audit-input
+python -I -B -S handoff.py --folder ../crm-migration-audit-input</code></pre>
+<p>Keep the original export read-only. Follow the <a href="#doc-docs--bring-your-data___input-map">input map</a> to replace the sample files together for one authorized review. Run only the <code>--folder</code> command again. Keep the inputs and results outside Git.</p>
+<p><strong>Read the result.</strong> Read <code>raw_totals_match</code> beside <code>currency_minor</code>. A zero residual can include held value. Compare the eligible and held amounts by currency before you authorize a switch.</p>
+<p><a href="#doc-docs--operator-guide">Operator guide</a> · <a href="docs/decision.schema.json">Decision schema</a> · <a href="#doc-docs--bring-your-data___save-the-decision-privately">Save the decision privately</a></p>
+<h2 id="doc-readme___review-a-folder">Review a folder</h2>
+<p>The folder check uses a different fictional population from the illustrated migration. The USD and EUR exports balance. Hold $46,500.01 at the disputed site. The €18.24 row remains eligible.</p>
+<pre><code>python -I -B -S handoff.py --example</code></pre>
+<p>Expect <code>HOLD</code> and exit 3. Inspect held records, missing keys and the independent site map before cutover.</p>
+<p><a href="#doc-docs--bring-your-data">Set up your own folder</a> · <a href="docs/example-decision.json">Expected summary</a> · <a href="docs/changed-decision.json">Change one condition</a> · <a href="workflow.json">Command reference</a></p>
 <h2 id="doc-readme___try-the-migration">Try the migration</h2>
-<p>Extract the whole ZIP or clone the repository. From its root, run the example with Python 3.12. No packages, keys or account needed.</p>
+<p>From the project root, use Python 3.12 to run the fictional case locally.</p>
 <pre><code>python -I -B -S try_case.py</code></pre>
 <p>The <a href="try_case.py">exercise</a> checks the expected decision, a failure and its repair. Exit 0 means the checks passed. Add <code>--json</code> for the underlying figures.</p>
-<h2 id="doc-readme___where-the-18000-moved">Where the $18,000 moved</h2>
-<picture>  <source media="(max-width: 640px)" srcset="docs/decision-small.svg">  <img src="docs/decision.svg" width="940" alt="East moves from $18,000 to zero. West moves from $12,000 to $30,000 with $18,000 held. Fictional example."></picture>
-<p><em>Fictional data.</em> <a href="Review.html">Open Review.html locally to compare three decisions</a> · <a href="docs/result.json">Inspect the numbers</a></p>
-<p>Open <a href="docs/explore.html">the branch comparison</a> locally to trace D7. Compare the <a href="examples/branch-move/source/deals.csv">original</a> and <a href="examples/branch-move/staged/deals.csv">staged</a> rows. The amount matches. The branch key changes from E to W. West can account for $12,000. Hold the other $18,000 until the territory steward checks the approved site and primary contact.</p>
 <h2 id="doc-readme___make-a-correction-that-survives-a-lost-reply">Make a correction that survives a lost reply</h2>
 <p>A <strong>second, independent export</strong> has a $46,500.01 dispute and a separate €18.24 opportunity. The local desk keeps the raw record key out of its operator queue.</p>
 <pre><code>python -I -B -S examples/run_review.py --json</code></pre>
@@ -71,17 +160,49 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 <p>Start with the <a href="#doc-docs--private-import">import guide</a>. It covers field maps, CSV tables, stage labels, a separate steward roster and the approved branch crosswalk. A shared domain or matching parent cannot resolve a disputed site.</p>
 <p>For an adoption check, change the amount header in <strong>both</strong> exports and their map. Withhold one staged page. The importer must stop before writing a book. Restore it and confirm the wrong branch still appears. See the <a href="#doc-reference">replay and recovery notes</a> for the exact fields and exit codes.</p>
 <p><a href="#doc-docs--decisions--branch-identity">Why branch keys matter</a> · <a href="#doc-docs--decisions--review-units">Group reviews safely</a> · <a href="#doc-docs--walkthrough">Inspect the comparison</a></p>
-<h2 id="doc-readme___review-a-folder">Review a folder</h2>
-<p>The USD and EUR exports balance. Hold $46,500.01 at the disputed site. The €18.24 row remains eligible. This is the fictional input for the folder command.</p>
-<pre><code>python -I -B -S handoff.py --example</code></pre>
-<p>Expect <code>HOLD</code> and exit 3. Inspect held records, missing keys and the independent site map before cutover.</p>
-<p><a href="#doc-docs--bring-your-data">Set up your own folder</a> · <a href="docs/example-decision.json">Expected summary</a> · <a href="docs/changed-decision.json">Change one condition</a> · <a href="workflow.json">Command reference</a></p>
 <h2 id="doc-readme___in-the-next-review">In the next review</h2>
 <p>Count deals with a changed operating site per 1,000 migrated deals. Reconcile the separate held amount in each currency. Exclude approved moves only when you can show the authorization.</p>
 <p><a href="#doc-docs--decision-note">Compare both results and prepare the owner’s decision note</a></p>
+<p>For a disputed office, take the case reference and original deadline into <a href="https://github.com/samuelgtm/deal-triage">Deal Triage</a>. The reviewer needs a separate queue with the supporting evidence.</p>
 <h2 id="doc-readme___scope-and-feedback">Scope and feedback</h2>
 <p>Version 0.3.0. All worked records are fictional. No open-source license is supplied for the original work. Open <a href="Handbook.html">Handbook.html</a> locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. <a href="#doc-security">Safe use and reporting</a> · <a href="#doc-contributing">Reproduce a discrepancy</a></p>
 <p><a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--bring-your-data" tabindex="-1" aria-label="Use your data"><h1 id="doc-docs--bring-your-data___bring-your-own-data">Bring your own data</h1>
+<p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="workflow.json">Workflow contract</a> · <a href="docs/decision.schema.json">Decision schema</a></p>
+<p><strong>Migration steward</strong> · Decide whether a paired CRM export can go to cutover review.</p>
+<p><a href="#doc-docs--bring-your-data___input-map">Map the files</a> · <a href="#doc-docs--bring-your-data___what-to-take-to-the-meeting">Read the decision</a> · <a href="#doc-docs--bring-your-data___reproduce-the-supplied-decision">Run the supplied case</a></p>
+<h2 id="doc-docs--bring-your-data___set-up-a-separate-folder">Set up a separate folder</h2>
+<p>Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.</p>
+<p>Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.</p>
+<pre><code>python -I -B -S handoff.py --init ../crm-migration-audit-input
+python -I -B -S handoff.py --folder ../crm-migration-audit-input</code></pre>
+<p>Work in an approved private location. Keep originals read-only. Collect one complete, authorized cut and replace the examples together. Use opaque IDs wherever the contract permits. Keep credentials and unrelated records out.</p>
+<h2 id="doc-docs--bring-your-data___input-map">Input map</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>File relative to the new folder</th><th>Example in this project</th></tr></thead><tbody><tr><td><code>map.json</code></td><td><a href="examples/import/map.json">examples/import/map.json</a></td></tr><tr><td><code>steward/roster.json</code></td><td><a href="examples/import/steward/roster.json">examples/import/steward/roster.json</a></td></tr><tr><td><code>exports/crosswalk.json</code></td><td><a href="examples/import/exports/crosswalk.json">examples/import/exports/crosswalk.json</a></td></tr><tr><td><code>exports/registry.json</code></td><td><a href="examples/import/exports/registry.json">examples/import/exports/registry.json</a></td></tr><tr><td><code>exports/source/accounts.csv</code></td><td><a href="examples/import/exports/source/accounts.csv">examples/import/exports/source/accounts.csv</a></td></tr><tr><td><code>exports/source/contacts.csv</code></td><td><a href="examples/import/exports/source/contacts.csv">examples/import/exports/source/contacts.csv</a></td></tr><tr><td><code>exports/source/deals.csv</code></td><td><a href="examples/import/exports/source/deals.csv">examples/import/exports/source/deals.csv</a></td></tr><tr><td><code>exports/source/manifest.json</code></td><td><a href="examples/import/exports/source/manifest.json">examples/import/exports/source/manifest.json</a></td></tr><tr><td><code>exports/staged/accounts.csv</code></td><td><a href="examples/import/exports/staged/accounts.csv">examples/import/exports/staged/accounts.csv</a></td></tr><tr><td><code>exports/staged/contacts.csv</code></td><td><a href="examples/import/exports/staged/contacts.csv">examples/import/exports/staged/contacts.csv</a></td></tr><tr><td><code>exports/staged/deals.csv</code></td><td><a href="examples/import/exports/staged/deals.csv">examples/import/exports/staged/deals.csv</a></td></tr><tr><td><code>exports/staged/manifest.json</code></td><td><a href="examples/import/exports/staged/manifest.json">examples/import/exports/staged/manifest.json</a></td></tr></tbody></table></div>
+<p>Have another owner produce the roster and scope. Replace both sides of the export, the registry, crosswalk and field map together. An equal total can mask an incorrect site. A changed alias alone does not settle it.</p>
+<p><strong>Change one thing in a practice copy.</strong> Remove the staged deals page from a disposable copy. The review must return UNVERIFIED without monetary figures. Restore that exact page and rerun.</p>
+<p><a href="docs/changed-decision.json">See the changed decision</a> · Expected state <code>UNVERIFIED</code>.</p>
+<h2 id="doc-docs--bring-your-data___what-to-take-to-the-meeting">What to take to the meeting</h2>
+<p><strong>Migration steward</strong> — Read <code>raw_totals_match</code> beside <code>currency_minor</code>. A zero residual can include held value. Compare the eligible and held amounts by currency before you authorize a switch.</p>
+<p>Which site should keep the opportunity? Check the steward map before agreeing a cutover.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>What the command checks</th><th>What the owner still needs to establish</th></tr></thead><tbody><tr><td>Export page completeness</td><td>Live CRM state</td></tr><tr><td>Population against the steward roster</td><td>Authority to move a deal</td></tr><tr><td>Per-currency balance and held exposure</td><td>—</td></tr></tbody></table></div>
+<p>Read the two columns independently. They list the scope of the review and the questions outside it.</p>
+<h2 id="doc-docs--bring-your-data___save-the-decision-privately">Save the decision privately</h2>
+<p>Append <code>--save</code> and a new path outside the project to an example or folder run. For a separate receipt from the practice folder, run the line below.</p>
+<pre><code>python -I -B -S handoff.py --folder ../crm-migration-audit-input --save ../crm-migration-audit-decision.json</code></pre>
+<p>The result contains a state, an owner, the scope of the check and the next action. Completed checks also include facts and a fingerprint of the input bytes, controls, workflow and edition. A match supports repeatability. It cannot authenticate the person or system that supplied the files.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Exit</th><th>Meaning</th><th>Owner action</th></tr></thead><tbody><tr><td>0</td><td>REVIEW or successful setup</td><td>Read the evidence before approving any change.</td></tr><tr><td>3</td><td>HOLD</td><td>Keep the restriction in force. Follow the next action.</td></tr><tr><td>4</td><td>UNVERIFIED</td><td>Reacquire missing, changed or out-of-scope evidence.</td></tr><tr><td>2</td><td>INVALID or command error</td><td>Check the parameters, formats and output path. Ignore any incomplete output.</td></tr></tbody></table></div>
+<p>Request complete source and staged pages and a fresh roster. Reconcile each currency before proceeding.</p>
+<p>A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.</p>
+<h2 id="doc-docs--bring-your-data___reproduce-the-supplied-decision">Reproduce the supplied decision</h2>
+<pre><code>python -I -B -S handoff.py --describe
+python -I -B -S handoff.py --example</code></pre>
+<p><strong>HOLD</strong> · The USD and EUR exports balance. Hold $46,500.01 at the disputed site. The €18.24 row remains eligible.</p>
+<p>The import exercise uses a separate population from the $30,000 walkthrough. The raw and source totals match in both currencies. The USD amount is held once. Check site evidence even when the residual is zero.</p>
+<p><a href="docs/example-decision.json">Inspect the fictional decision</a>. Inspect held records, missing keys and the independent site map before cutover.</p>
+<h2 id="doc-docs--bring-your-data___local-operating-limits">Local operating limits</h2>
+<ul><li>Only the named files are read from the input folder. Extra files are ignored. Use regular local files, up to 8 MiB each and 32 MiB combined. Individual engines can impose tighter limits.</li><li>Review runs use a temporary local copy and reread the named inputs before returning facts. Use an approved temporary directory. An interrupted run can leave temporary files.</li><li>Keep amounts in the reported currency and unit. Never add overlapping exposure across reports. A missing value is unknown.</li><li>Keep the receipt private. It can expose commercial values even without raw rows. Recheck source freshness, permissions and earlier decisions before taking action. No command here sends, writes back to a provider or grants approval.</li></ul>
+<p><a href="#doc-security">Privacy and reporting</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="docs/bring-your-data.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
 <article id="doc-docs--operator-guide" tabindex="-1" aria-label="Operator guide"><h1 id="doc-docs--operator-guide___run-a-migration-review-before-cutover">Run a migration review before cutover</h1>
 <p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--walkthrough">First example</a> · <a href="#doc-docs--private-import">Map your own exports</a> · <a href="#doc-reference">Replay a failed import</a></p>
 <p><strong>Decision owner</strong> — The territory steward decides which branch is authoritative. The migration lead can withhold a row, explain the discrepancy and request evidence. A local correction never changes the source CRM.</p>
@@ -91,9 +212,9 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 <p>Review the <a href="examples/import/steward/roster.json">alias map and primary choices</a> before treating the native keys as the same record. A separate euro deal has a different amount and currency. Never use one currency to offset another.</p>
 <h2 id="doc-docs--operator-guide___bring-a-different-export">Bring a different export</h2>
 <p>Keep source files immutable. Use new, access-controlled working directories outside this checkout. Replace <code>PRIVATE</code> in the commands with the absolute directory. Quote paths that contain spaces. The following creates a <strong>draft</strong> field map in an existing parent.</p>
-<pre><code>python -B -m crm_reconcile.prepare --template hubspot salesforce --out PRIVATE/field-map.json</code></pre>
+<pre><code>python -B -m crm_reconcile.prepare --template record-labels object-fields --out PRIVATE/field-map.json</code></pre>
 <div class="table" tabindex="0"><table><thead><tr><th>Data</th><th>Source heading</th><th>Staged heading</th><th>Confirm before use</th></tr></thead><tbody><tr><td>Stable deal</td><td>Record ID</td><td>Id</td><td>Map aliases once per cut. Keep IDs as text.</td></tr><tr><td>Site</td><td>Associated Company IDs</td><td>AccountId</td><td>Obtain the approved primary link for multiple associations.</td></tr><tr><td>Contact</td><td>Associated Contact IDs</td><td>PrimaryContactId</td><td>Check the contact&#x27;s site against the same reference window.</td></tr><tr><td>Money</td><td>Amount and Currency</td><td>Amount and CurrencyIsoCode</td><td>Set decimal and grouping marks. Never infer currency from punctuation.</td></tr><tr><td>Stage clock</td><td>Deal stage and Create date</td><td>StageName and CreatedDate</td><td>Map the stage and normalize the source timezone explicitly.</td></tr></tbody></table></div>
-<p>A template describes file shapes, not a connected provider. Confirm the mapping revision, scope, batches, extract time, complete page counts, unique IDs and approved site register with the two data owners. Then follow <a href="#doc-docs--private-import___prepare-the-stewards-files-independently">the full procedure</a>.</p>
+<p>Choose <code>record-labels</code> for headings such as <code>Record ID</code> and <code>object-fields</code> for fields such as <code>AccountId</code>. A template only suggests a starting map. Confirm the mapping revision, scope, batches, extract time, complete page counts, unique IDs and approved site register with the two data owners. Then follow <a href="#doc-docs--private-import___prepare-the-stewards-files-independently">the full procedure</a>.</p>
 <h2 id="doc-docs--operator-guide___what-to-do-when-the-check-stops">What to do when the check stops</h2>
 <div class="table" tabindex="0"><table><thead><tr><th>If you see</th><th>First action</th><th>Evidence needed to resume</th></tr></thead><tbody><tr><td><code>incomplete_pages</code></td><td>Withhold the entire comparison.</td><td>Complete source extraction and independent page count.</td></tr><tr><td>A hold on one site</td><td>Keep the deal in its original work queue.</td><td>Authoritative primary site and current contact association.</td></tr><tr><td>The decision response was lost</td><td>Read the receipt by its original event ID.</td><td>Matching request content and a single recorded effect.</td></tr><tr><td>Access expires or a view changes</td><td>Discard the stale view.</td><td>A fresh grant, current snapshot and a newly read view.</td></tr></tbody></table></div>
 <h2 id="doc-docs--operator-guide___send-the-decision-to-the-next-shift">Send the decision to the next shift</h2>
@@ -110,40 +231,6 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 <p>The <a href="#doc-docs--private-import">full import procedure</a> explains field mapping, the separate steward role, stale approval checks, and readback. The local journal is a rehearsal. No live CRM adapter ships in this edition.</p>
 <h2 id="doc-reference___engineering-checks">Engineering checks</h2>
 <p>Run <code>python -B -m unittest discover -s tests</code> for the relationship and recovery checks. <a href="contracts">Snapshot contracts</a> describe the file shapes. Ratios, identifiers and test amounts in this repository describe the supplied examples only.</p><p class="raw"><a href="REFERENCE.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
-<article id="doc-docs--bring-your-data" tabindex="-1" aria-label="Bring your own data"><h1 id="doc-docs--bring-your-data___bring-your-own-data">Bring your own data</h1>
-<p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="workflow.json">Workflow contract</a> · <a href="docs/decision.schema.json">Decision schema</a></p>
-<p><strong>Migration steward</strong> · Decide whether a paired CRM export can go to cutover review.</p>
-<h2 id="doc-docs--bring-your-data___reproduce-the-supplied-decision">Reproduce the supplied decision</h2>
-<p>Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.</p>
-<pre><code>python -I -B -S handoff.py --describe
-python -I -B -S handoff.py --example</code></pre>
-<p><strong>HOLD</strong> · The USD and EUR exports balance. Hold $46,500.01 at the disputed site. The €18.24 row remains eligible.</p>
-<p>The import exercise uses a separate population from the $30,000 walkthrough. The raw and source totals match in both currencies. The USD amount is held once. Check site evidence even when the residual is zero.</p>
-<p><a href="docs/example-decision.json">Inspect the fictional decision</a>. Inspect held records, missing keys and the independent site map before cutover.</p>
-<h2 id="doc-docs--bring-your-data___set-up-a-separate-folder">Set up a separate folder</h2>
-<p>Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.</p>
-<pre><code>python -I -B -S handoff.py --init ../crm-migration-audit-input
-python -I -B -S handoff.py --folder ../crm-migration-audit-input</code></pre>
-<p>Work in an approved private location. Keep originals read-only. Collect one complete, authorized cut and replace the examples together. Use opaque IDs wherever the contract permits. Keep credentials and unrelated records out.</p>
-<h2 id="doc-docs--bring-your-data___input-map">Input map</h2>
-<div class="table" tabindex="0"><table><thead><tr><th>File relative to the new folder</th><th>Example in this project</th></tr></thead><tbody><tr><td><code>map.json</code></td><td><a href="examples/import/map.json">examples/import/map.json</a></td></tr><tr><td><code>steward/roster.json</code></td><td><a href="examples/import/steward/roster.json">examples/import/steward/roster.json</a></td></tr><tr><td><code>exports/crosswalk.json</code></td><td><a href="examples/import/exports/crosswalk.json">examples/import/exports/crosswalk.json</a></td></tr><tr><td><code>exports/registry.json</code></td><td><a href="examples/import/exports/registry.json">examples/import/exports/registry.json</a></td></tr><tr><td><code>exports/source/accounts.csv</code></td><td><a href="examples/import/exports/source/accounts.csv">examples/import/exports/source/accounts.csv</a></td></tr><tr><td><code>exports/source/contacts.csv</code></td><td><a href="examples/import/exports/source/contacts.csv">examples/import/exports/source/contacts.csv</a></td></tr><tr><td><code>exports/source/deals.csv</code></td><td><a href="examples/import/exports/source/deals.csv">examples/import/exports/source/deals.csv</a></td></tr><tr><td><code>exports/source/manifest.json</code></td><td><a href="examples/import/exports/source/manifest.json">examples/import/exports/source/manifest.json</a></td></tr><tr><td><code>exports/staged/accounts.csv</code></td><td><a href="examples/import/exports/staged/accounts.csv">examples/import/exports/staged/accounts.csv</a></td></tr><tr><td><code>exports/staged/contacts.csv</code></td><td><a href="examples/import/exports/staged/contacts.csv">examples/import/exports/staged/contacts.csv</a></td></tr><tr><td><code>exports/staged/deals.csv</code></td><td><a href="examples/import/exports/staged/deals.csv">examples/import/exports/staged/deals.csv</a></td></tr><tr><td><code>exports/staged/manifest.json</code></td><td><a href="examples/import/exports/staged/manifest.json">examples/import/exports/staged/manifest.json</a></td></tr></tbody></table></div>
-<p>Have another owner produce the roster and scope. Replace both sides of the export, the registry, crosswalk and field map together. An equal total can mask an incorrect site. A changed alias alone does not settle it.</p>
-<p><strong>Change one thing in a practice copy.</strong> Remove the staged deals page from a disposable copy. The review must return UNVERIFIED without monetary figures. Restore that exact page and rerun.</p>
-<p><a href="docs/changed-decision.json">See the changed decision</a> · Expected state <code>UNVERIFIED</code>.</p>
-<h2 id="doc-docs--bring-your-data___what-to-take-to-the-meeting">What to take to the meeting</h2>
-<p>Which site should keep the opportunity? Check the steward map before agreeing a cutover.</p>
-<div class="table" tabindex="0"><table><thead><tr><th>What the command checks</th><th>What the owner still needs to establish</th></tr></thead><tbody><tr><td>Export page completeness</td><td>Live CRM state</td></tr><tr><td>Population against the steward roster</td><td>Authority to move a deal</td></tr><tr><td>Per-currency balance and held exposure</td><td>—</td></tr></tbody></table></div>
-<p>Read the two columns independently. They list the scope of the review and the questions outside it.</p>
-<h2 id="doc-docs--bring-your-data___save-the-decision-privately">Save the decision privately</h2>
-<p>Append <code>--save</code> and a new path outside the project to an example or folder run. For a separate receipt from the practice folder, run the line below.</p>
-<pre><code>python -I -B -S handoff.py --folder ../crm-migration-audit-input --save ../crm-migration-audit-decision.json</code></pre>
-<p>The result contains a state, an owner, the scope of the check and the next action. Completed checks also include facts and a fingerprint of the input bytes, controls, workflow and edition. A match supports repeatability. It cannot authenticate the person or system that supplied the files.</p>
-<div class="table" tabindex="0"><table><thead><tr><th>Exit</th><th>Meaning</th><th>Owner action</th></tr></thead><tbody><tr><td>0</td><td>REVIEW or successful setup</td><td>Read the evidence before approving any change.</td></tr><tr><td>3</td><td>HOLD</td><td>Keep the restriction in force. Follow the next action.</td></tr><tr><td>4</td><td>UNVERIFIED</td><td>Reacquire missing, changed or out-of-scope evidence.</td></tr><tr><td>2</td><td>INVALID or command error</td><td>Check the parameters, formats and output path. Ignore any incomplete output.</td></tr></tbody></table></div>
-<p>Request complete source and staged pages and a fresh roster. Reconcile each currency before proceeding.</p>
-<p>A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.</p>
-<h2 id="doc-docs--bring-your-data___local-operating-limits">Local operating limits</h2>
-<ul><li>Only the named files are read from the input folder. Extra files are ignored. Use regular local files, up to 8 MiB each and 32 MiB combined. Individual engines can impose tighter limits.</li><li>Review runs use a temporary local copy and reread the named inputs before returning facts. Use an approved temporary directory. An interrupted run can leave temporary files.</li><li>Keep amounts in the reported currency and unit. Never add overlapping exposure across reports. A missing value is unknown.</li><li>Keep the receipt private. It can expose commercial values even without raw rows. Recheck source freshness, permissions and earlier decisions before taking action. No command here sends, writes back to a provider or grants approval.</li></ul>
-<p><a href="#doc-security">Privacy and reporting</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="docs/bring-your-data.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
 <article id="doc-docs--decision-note" tabindex="-1" aria-label="Can we switch off the old CRM?"><h1 id="doc-docs--decision-note___can-we-switch-off-the-old-crm">Can we switch off the old CRM?</h1>
 <p><strong>Keep cutover on hold.</strong> In the folder exercise, $46,500.01 is on hold even though the totals match. Keep the €18.24 reconciliation separate. The $18,000 wrong-office story at the top of the README is a smaller example.</p>
 <h2 id="doc-docs--decision-note___run-the-first-decision">Run the first decision</h2>
@@ -191,9 +278,14 @@ python -I -B -S handoff.py --folder ../crm-migration-audit-input</code></pre>
 <p>Use <a href="benchmarks/site_control.py">the two-pair exercise</a> to compare the legacy diagnostic with the admission step. Ash and Birch have one and two deals. Cedar and Dune have three and four. The first two sites trade owners, contacts, deal assignments and crosswalk entries together. The local register repeats that map. The expected labels live in <a href="tests/test_site_admission.py">the tests</a>.</p>
 <ol><li>The host obtains a separate population and site register, its expected revision and content digest, and the upstream sources of both records. Keep these outside the import. A copied register with a new title or digest shares its original custody. Only the host can establish that custody. The bundled example simulates it.</li><li>Call <code>admit_register(case, imported_register, access, control, now=...)</code> before showing the queue. Pass the returned access to <code>queue</code> and <code>preview</code>. A missing proof, shared origin, scope mismatch, invalid time, incomplete population or disputed amount holds every deal. Time starts at the cutoff and ends before the control expiry. The control must already cover the cutoff.</li><li>With full population coverage, a missing or wrong site holds the affected deals. Both sides of a claimed alias stay held. The imported register can add a veto. It can never supply the host&#x27;s independent evidence. Prior quarantines remain. A matching site only permits review.</li><li>In the write transaction, supply <code>commit</code> with a <code>current_access</code> callback that repeats admission using current evidence, time and visibility. The journal checks again before each append. Roll back the transaction on rejection, including any earlier member.</li></ol>
 <p>The original <code>compare</code>, <code>audit_register</code> and standalone single-row demonstration remain diagnostic tools. Their results cannot establish independent custody or authorize external changes.</p><p class="raw"><a href="docs/decisions/review-units.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
-<article id="doc-docs--design--readme" tabindex="-1" aria-label="Type and illustrations"><h1 id="doc-docs--design--readme___type-and-illustrations">Type and illustrations</h1>
+<article id="doc-docs--design--readme" tabindex="-1" aria-label="CRM Diff illustrations"><h1 id="doc-docs--design--readme___crm-diff-illustrations">CRM Diff illustrations</h1>
+<p><a href="#doc-readme">Back to CRM Diff</a> · <a href="docs/design/fonts.css">Typography</a> · <a href="docs/design/theme.css">Page styles</a></p>
+<p>Read the chart beside the <a href="#doc-readme">worked decision</a> and the <a href="#doc-docs--operator-guide">operator guide</a>. The figures come from fictional cases. Check the population and units before comparing them to a separate export.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Illustration</th><th>Wide layout</th><th>Phone layout</th></tr></thead><tbody><tr><td>Cover</td><td><a href="docs/cover.svg">View wide</a></td><td><a href="docs/cover-small.svg">View narrow</a></td></tr><tr><td>Decision</td><td><a href="docs/decision.svg">View wide</a></td><td><a href="docs/decision-small.svg">View narrow</a></td></tr></tbody></table></div>
+<p>The narrow drawings have their own typesetting. When reviewing changes, check both widths, the text alternative and the numerical labels against the underlying decision.</p>
+<h2 id="doc-docs--design--readme___type-and-artwork-notices">Type and artwork notices</h2>
 <p>The original portfolio and Motive Graph drawings use the same ink, cobalt and paper palette as the sites. The drawings and marks retain their own ownership.</p>
-<p>The embedded typefaces come with their own terms. Read the notices for <a href="docs/design/geist-OFL.txt">Geist</a>, <a href="docs/design/ibm-plex-mono-OFL.txt">IBM Plex Mono</a> and <a href="docs/design/newsreader-OFL.txt">Newsreader</a>.</p><p class="raw"><a href="docs/design/README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<p>The embedded typefaces come with their own terms. Read the notices for <a href="docs/design/geist-OFL.txt">Geist</a>, <a href="docs/design/ibm-plex-mono-OFL.txt">the monospace face</a> and <a href="docs/design/newsreader-OFL.txt">Newsreader</a>.</p><p class="raw"><a href="docs/design/README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
 <article id="doc-docs--operations" tabindex="-1" aria-label="Local review and recovery"><h1 id="doc-docs--operations___local-review-and-recovery">Local review and recovery</h1>
 <p>Use only invented files in the exercises. A completed comparison does not authorize contact. The database stores operator decisions, including the private reason. Keep it outside version control.</p>
 <h2 id="doc-docs--operations___what-the-control-checks">What the control checks</h2>
@@ -225,7 +317,9 @@ python -B -m crm_reconcile compare --input PRIVATE/book
 python -B -m crm_reconcile explain --input PRIVATE/book --ref deal-e9e4bb2e0402636c</code></pre>
 <p>The last command uses the actual reference in the shipped example. With different records, copy the printed deal reference and add <code>--snapshot HASH</code> from the same report. The local data owner can inspect a comparison. Only the protected desk should be exposed to a limited reviewer. A changed snapshot, unknown key or ambiguous match requires a fresh comparison.</p>
 <h2 id="doc-docs--private-import___make-your-own-inputs">Make your own inputs</h2>
-<ol><li>Copy the <a href="examples/import">folder structure</a>. Export accounts, contacts and opportunities as UTF-8 CSV for both source and staged versions. Each side requires a <a href="examples/import/exports/source/manifest.json">manifest</a> with the actual full population, counts, pages, workspace, scope, UTC cutoff, batch, scale and mapping revision. Export at the same cut. Use a consistent two-place currency for each deal. A single amount without a currency cannot be admitted.</li><li>Generate a draft with <code>python -B -m crm_reconcile.prepare --template hubspot salesforce --out PRIVATE/map.json</code>. Either position may use either profile. Replace the suggested headings with the actual headers, including custom IDs and primary contact fields. The <a href="examples/import/map.json">confirmed map</a> also maps stage labels, decimal and grouping marks and an optional fixed offset in minutes. Prefer ISO timestamps with explicit offsets, especially over clock changes. Confirm the interpretation with the CRM owner. Set <code>confirmed</code> to true and keep the versioned file for the next compatible run.</li><li>If your team already maintains a compatible local mapping, an optional <code>--source-graph FILE</code> or <code>--staged-graph FILE</code> with the template reads a permitted <code>mg.crm-import/1</code> profile for deal columns and stage codes. Review all other fields. Never use a matching name or parent alone as site authority.</li><li>Create a draft branch crosswalk with <code>python -B -m crm_reconcile.prepare --draft-crosswalk --exports PRIVATE/exports --map PRIVATE/map.json --out PRIVATE/draft.json</code>. Each external key starts unapproved. A territory steward supplies target branch IDs, approval flags and validity intervals. Keep the approved <a href="examples/import/exports/crosswalk.json">crosswalk</a> and the separate claimed <a href="examples/import/exports/registry.json">site register</a> in the export root. Either can conflict with the independent authority.</li><li>Have the control owner supply the roster and rights below. Repeat the prepare command with the new paths. Read record number 1 as the header and 0 as a file or control problem. Follow each suggested repair. The diagnostic lists up to 100 issues and omits the original cell contents. Ambiguous links, incomplete pages and missing independent IDs produce no usable book. Use a fresh output path after repair. Preserve <code>receipt.json</code> and <code>preparation.json</code> together.</li></ol>
+<p>Choose a starting map from the actual header row. In the current branch the template arguments describe the file shape. If you copied a command from the 0.3.0 archive, select the equivalent argument below. Existing saved field maps keep the same format.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Header pattern</th><th>Template argument</th></tr></thead><tbody><tr><td><code>Record ID</code>, <code>Associated Company IDs</code> and <code>Deal stage</code></td><td><code>record-labels</code></td></tr><tr><td><code>Id</code>, <code>AccountId</code> and <code>StageName</code></td><td><code>object-fields</code></td></tr></tbody></table></div>
+<ol><li>Copy the <a href="examples/import">folder structure</a>. Export accounts, contacts and opportunities as UTF-8 CSV for both source and staged versions. Each side requires a <a href="examples/import/exports/source/manifest.json">manifest</a> with the actual full population, counts, pages, workspace, scope, UTC cutoff, batch, scale and mapping revision. Export at the same cut. Use a consistent two-place currency for each deal. A single amount without a currency cannot be admitted.</li><li>Generate a draft with <code>python -B -m crm_reconcile.prepare --template record-labels object-fields --out PRIVATE/map.json</code>. Either position may use either profile. Replace the suggested headings with the actual headers, including custom IDs and primary contact fields. The <a href="examples/import/map.json">confirmed map</a> also maps stage labels, decimal and grouping marks and an optional fixed offset in minutes. Prefer ISO timestamps with explicit offsets, especially over clock changes. Confirm the interpretation with the CRM owner. Set <code>confirmed</code> to true and keep the versioned file for the next compatible run.</li><li>If your team already maintains a compatible local mapping, an optional <code>--source-graph FILE</code> or <code>--staged-graph FILE</code> with the template reads a permitted <code>mg.crm-import/1</code> profile for deal columns and stage codes. Review all other fields. Never use a matching name or parent alone as site authority.</li><li>Create a draft branch crosswalk with <code>python -B -m crm_reconcile.prepare --draft-crosswalk --exports PRIVATE/exports --map PRIVATE/map.json --out PRIVATE/draft.json</code>. Each external key starts unapproved. A territory steward supplies target branch IDs, approval flags and validity intervals. Keep the approved <a href="examples/import/exports/crosswalk.json">crosswalk</a> and the separate claimed <a href="examples/import/exports/registry.json">site register</a> in the export root. Either can conflict with the independent authority.</li><li>Have the control owner supply the roster and rights below. Repeat the prepare command with the new paths. Read record number 1 as the header and 0 as a file or control problem. Follow each suggested repair. The diagnostic lists up to 100 issues and omits the original cell contents. Ambiguous links, incomplete pages and missing independent IDs produce no usable book. Use a fresh output path after repair. Preserve <code>receipt.json</code> and <code>preparation.json</code> together.</li></ol>
 <h2 id="doc-docs--private-import___prepare-the-stewards-files-independently">Prepare the steward&#x27;s files independently</h2>
 <p>From a separate report, populate the four <a href="examples/controls">control examples</a>. Run <code>python -B -m crm_reconcile.steward PRIVATE/controls --out PRIVATE/steward</code>. This compiler reads no CRM comparison. It creates a roster, site-control record and a disabled review grant. Protect the inputs separately from the person preparing the import.</p>
 <div class="table" tabindex="0"><table><thead><tr><th>Control</th><th>Required judgment</th></tr></thead><tbody><tr><td><a href="examples/controls/scope.json">Scope</a></td><td>Confirm scope, sources, distinct origins, actual batches, revision numbers, the two expected page counts, operator and time window.</td></tr><tr><td><a href="examples/controls/members.csv">Members</a></td><td>One record per side and table. Account IDs stay native. Contact and deal aliases use the same stable ID on both sides. Explicit primary choices refer to the supplied export values. For several links separated by comma, semicolon or vertical bar, select a single approved member.</td></tr><tr><td><a href="examples/controls/sites.csv">Sites</a></td><td>One independently established destination per source branch. Review shared destinations as potential disputes.</td></tr><tr><td><a href="examples/controls/obligations.csv">Obligations</a></td><td>Every deal needs its source site, currency and integer cents, including those outside this operator&#x27;s queue. Assign an owner and original UTC deadline together, or leave both empty.</td></tr></tbody></table></div>
@@ -257,7 +351,7 @@ python -B -m crm_reconcile explain --deal D8</code></pre>
 <article id="doc-contributing" tabindex="-1" aria-label="Report a discrepancy"><h1 id="doc-contributing___reproduce-a-discrepancy">Reproduce a discrepancy</h1>
 <p>Start from a fresh copy of CRM Diff 0.3.0 with Python 3.12. Run <code>python -I -B -S try_case.py</code> from its root. Keep the first result, then vary one input in a separate fictional copy. Record the command, changed field, expected decision, actual decision and the evidence that would reverse it. Check both a refusal and its repair. Include the original deadline, currency and scope where relevant.</p>
 <p>Do not upload real records. The maintainer handles changes and releases. Read <a href="#doc-security">safe use and reporting</a> before sharing any reproduction.</p><p class="raw"><a href="CONTRIBUTING.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
-<article id="doc-security" tabindex="-1" aria-label="Safe use"><h1 id="doc-security___safe-use-of-crm-reconcile">Safe use of CRM Diff</h1>
+<article id="doc-security" tabindex="-1" aria-label="Safe use"><h1 id="doc-security___safe-use-of-crm-diff">Safe use of CRM Diff</h1>
 <p>This local example has no production access controls. Use the supplied fictional data first. For any later evaluation, confirm the right to process the exact input fields and define access, retention and deletion before collecting records. Use a trusted local folder with a separate output directory. Treat reports as sensitive. Never attach actual exports, credentials, database files or unredacted screenshots to an issue.</p>
 <p>Keep reviewer grants, site keys, raw exports and the SQLite journal outside the repository. A redacted reference can still be linked to a customer. No live CRM adapter is included.</p>
 <h2 id="doc-security___report-a-concern">Report a concern</h2>
@@ -279,10 +373,26 @@ function setMenu(open){
   menu.setAttribute('aria-expanded',String(open))
   if(open) search.focus()
 }
+const jump=document.querySelector('#section-nav')
+const choose=jump.querySelector('select')
+function updateSections(article,el){
+  const heads=[...article.querySelectorAll('h2[id]')]
+  jump.hidden=heads.length<2
+  choose.replaceChildren(new Option('Top of this guide',article.id))
+  for(const h of heads)choose.add(new Option(h.textContent,h.id))
+  choose.value=heads.includes(el)?el.id:article.id
+}
+choose.addEventListener('change',()=>{
+  const target=document.getElementById(choose.value)
+  if(!target)return
+  if(location.hash==='#'+target.id)display(true)
+  else location.hash=target.id
+})
 function display(focus){
   const target=document.getElementById(location.hash.slice(1))||pages[0]
   const here=target.closest('article')||pages[0]
   setMenu(false)
+  updateSections(here,target)
   if(search.value){search.value="";filter()}
   items.forEach((a,i)=>{
     pages[i].hidden=pages[i]!==here

@@ -22,14 +22,14 @@ PRIMARY = {"accounts": "branch_id", "contacts": "contact_id", "deals": "deal_id"
 # The deal, account, owner, stage and amount fields follow the Graph CRM profiles.
 # A primary contact, parent relationship and opening time are additionally required.
 PROFILES = {
-    "hubspot": {
+    "record-labels": {
         "accounts": ["Record ID", "Parent Company ID", "Company name", "Company domain name",
                      "Company owner ID", "Postal code"],
         "contacts": ["Record ID", "Associated Company IDs"],
         "deals": ["Record ID", "Associated Company IDs", "Associated Contact IDs", "Amount",
                   "Currency", "Deal stage", "Create date"],
     },
-    "salesforce": {
+    "object-fields": {
         "accounts": ["Id", "ParentId", "Name", "Website", "OwnerId", "BillingPostalCode"],
         "contacts": ["Id", "AccountId"],
         "deals": ["Id", "AccountId", "PrimaryContactId", "Amount", "CurrencyIsoCode",
@@ -327,7 +327,8 @@ def main() -> int:
     p.add_argument("--roster", type=Path)
     p.add_argument("--out", required=True, type=Path)
     mode = p.add_mutually_exclusive_group()
-    mode.add_argument("--template", nargs=2, choices=PROFILES, metavar=("FROM", "TO"))
+    mode.add_argument("--template", nargs=2, choices=PROFILES, metavar=("FROM", "TO"),
+                      help="Choose record-labels or object-fields for each export, in source then staged order")
     mode.add_argument("--draft-crosswalk", action="store_true")
     args = p.parse_args()
     try:

@@ -1,32 +1,67 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="CRM Diff · A balanced $30,000 migration still puts $18,000 on the wrong branch. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="CRM Diff · Find deals that moved to the wrong office during a CRM migration.">
 </picture></h1>
 
-[**Start here**](#try-the-migration) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Import guide](docs/private-import.md) &nbsp; · &nbsp; [Offline walkthrough](Review.html)
+**Before you switch CRMs, prove each opportunity still belongs to the right office.** A shared domain can join two branches incorrectly while row counts, deal values and currencies all reconcile.
 
-**A $30,000 migration balanced to the cent. One $18,000 opportunity still landed at the wrong branch.** The export moved the deal to West and left its contact in East. Find the broken relationship before a rep acts on it.
+[**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Map the columns](docs/private-import.md) &nbsp; · &nbsp; [Identity logic](crm_reconcile/identity.py)
 
-## Try the migration
-
-Extract the whole ZIP or clone the repository. From its root, run the example with Python 3.12. No packages, keys or account needed.
-
-~~~sh
-python -I -B -S try_case.py
-~~~
-
-The [exercise](try_case.py) checks the expected decision, a failure and its repair. Exit 0 means the checks passed. Add `--json` for the underlying figures.
+| Currency controls before cutover | What to expect |
+| --- | --- |
+| **Bring** | Source and staged exports of accounts, contacts and deals, plus a site crosswalk and a separately prepared roster. |
+| **Read** | Amounts eligible for cutover, disputed records and unexplained gaps by currency. |
+| **Migration steward** | Have the migration owner resolve each site conflict. Reconcile a second export before moving ownership. |
 
 ## Where the $18,000 moved
+
+The fictional import balances at $30,000. One $18,000 opportunity moved to the wrong office. The contact stayed in East while the staged deal moved to West.
 
 <picture>
   <source media="(max-width: 640px)" srcset="docs/decision-small.svg">
   <img src="docs/decision.svg" width="940" alt="East moves from $18,000 to zero. West moves from $12,000 to $30,000 with $18,000 held. Fictional example.">
 </picture>
 
-*Fictional data.* [Open Review.html locally to compare three decisions](Review.html) · [Inspect the numbers](docs/result.json)
+[Open Review.html locally to compare three decisions](Review.html) · [Inspect the numbers](docs/result.json)
 
 Open [the branch comparison](docs/explore.html) locally to trace D7. Compare the [original](examples/branch-move/source/deals.csv) and [staged](examples/branch-move/staged/deals.csv) rows. The amount matches. The branch key changes from E to W. West can account for $12,000. Hold the other $18,000 until the territory steward checks the approved site and primary contact.
+
+## Use your own data
+
+Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
+
+~~~sh
+python -I -B -S handoff.py --init ../crm-migration-audit-input
+python -I -B -S handoff.py --folder ../crm-migration-audit-input
+~~~
+
+Keep the original export read-only. Follow the [input map](docs/bring-your-data.md#input-map) to replace the sample files together for one authorized review. Run only the `--folder` command again. Keep the inputs and results outside Git.
+
+**Read the result.** Read `raw_totals_match` beside `currency_minor`. A zero residual can include held value. Compare the eligible and held amounts by currency before you authorize a switch.
+
+[Operator guide](docs/operator-guide.md) · [Decision schema](docs/decision.schema.json) · [Save the decision privately](docs/bring-your-data.md#save-the-decision-privately)
+
+## Review a folder
+
+The folder check uses a different fictional population from the illustrated migration. The USD and EUR exports balance. Hold $46,500.01 at the disputed site. The €18.24 row remains eligible.
+
+~~~sh
+python -I -B -S handoff.py --example
+~~~
+
+Expect `HOLD` and exit 3. Inspect held records, missing keys and the independent site map before cutover.
+
+[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
+
+## Try the migration
+
+From the project root, use Python 3.12 to run the fictional case locally.
+
+~~~sh
+python -I -B -S try_case.py
+~~~
+
+The [exercise](try_case.py) checks the expected decision, a failure and its repair. Exit 0 means the checks passed. Add `--json` for the underlying figures.
 
 ## Make a correction that survives a lost reply
 
@@ -50,23 +85,13 @@ For an adoption check, change the amount header in **both** exports and their ma
 
 [Why branch keys matter](docs/decisions/branch-identity.md) · [Group reviews safely](docs/decisions/review-units.md) · [Inspect the comparison](docs/walkthrough.md)
 
-## Review a folder
-
-The USD and EUR exports balance. Hold $46,500.01 at the disputed site. The €18.24 row remains eligible. This is the fictional input for the folder command.
-
-~~~sh
-python -I -B -S handoff.py --example
-~~~
-
-Expect `HOLD` and exit 3. Inspect held records, missing keys and the independent site map before cutover.
-
-[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
-
 ## In the next review
 
 Count deals with a changed operating site per 1,000 migrated deals. Reconcile the separate held amount in each currency. Exclude approved moves only when you can show the authorization.
 
 [Compare both results and prepare the owner’s decision note](docs/decision-note.md)
+
+For a disputed office, take the case reference and original deadline into [Deal Triage](https://github.com/samuelgtm/deal-triage). The reviewer needs a separate queue with the supporting evidence.
 
 ## Scope and feedback
 

@@ -4,22 +4,11 @@
 
 **Migration steward** · Decide whether a paired CRM export can go to cutover review.
 
-## Reproduce the supplied decision
-
-Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
-
-~~~sh
-python -I -B -S handoff.py --describe
-python -I -B -S handoff.py --example
-~~~
-
-**HOLD** · The USD and EUR exports balance. Hold $46,500.01 at the disputed site. The €18.24 row remains eligible.
-
-The import exercise uses a separate population from the $30,000 walkthrough. The raw and source totals match in both currencies. The USD amount is held once. Check site evidence even when the residual is zero.
-
-[Inspect the fictional decision](example-decision.json). Inspect held records, missing keys and the independent site map before cutover.
+[Map the files](#input-map) · [Read the decision](#what-to-take-to-the-meeting) · [Run the supplied case](#reproduce-the-supplied-decision)
 
 ## Set up a separate folder
+
+Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
 
 Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.
 
@@ -55,6 +44,8 @@ Have another owner produce the roster and scope. Replace both sides of the expor
 
 ## What to take to the meeting
 
+**Migration steward** — Read `raw_totals_match` beside `currency_minor`. A zero residual can include held value. Compare the eligible and held amounts by currency before you authorize a switch.
+
 Which site should keep the opportunity? Check the steward map before agreeing a cutover.
 
 | What the command checks | What the owner still needs to establish |
@@ -85,6 +76,19 @@ The result contains a state, an owner, the scope of the check and the next actio
 Request complete source and staged pages and a fresh roster. Reconcile each currency before proceeding.
 
 A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.
+
+## Reproduce the supplied decision
+
+~~~sh
+python -I -B -S handoff.py --describe
+python -I -B -S handoff.py --example
+~~~
+
+**HOLD** · The USD and EUR exports balance. Hold $46,500.01 at the disputed site. The €18.24 row remains eligible.
+
+The import exercise uses a separate population from the $30,000 walkthrough. The raw and source totals match in both currencies. The USD amount is held once. Check site evidence even when the residual is zero.
+
+[Inspect the fictional decision](example-decision.json). Inspect held records, missing keys and the independent site map before cutover.
 
 ## Local operating limits
 
