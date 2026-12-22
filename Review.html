@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self' file:; font-src data:; script-src 'unsafe-inline'; img-src 'self' data: file:; base-uri 'none'; form-action 'none'">
-<title>CRM Reconcile · Worked decision</title>
+<title>CRM Diff · Worked decision</title>
 <style>
 :root{--ink:#102c3b;--sub:#48616a;--paper:#f7f9f8;--rule:#c4d1d3;--night:#0a293a;--mark:#76f1d1;--other:#ffa671;--link:#006655}
 body[data-id="offer-design"]{--night:#281a34;--mark:#cdb6ff;--other:#ffaf6f;--link:#64339b}
@@ -46,7 +46,7 @@ footer{padding:19px 0;border-top:1px solid var(--rule);justify-content:flex-star
 </style><link rel="stylesheet" href="docs/design/fonts.css"><link rel="stylesheet" href="docs/design/theme.css"></head>
 <body class="worked" data-id="crm-reconcile"><main>
 <header><span>Worked decision · Fictional records</span><a href="Handbook.html">Search the handbook</a></header>
-<div class="showcase"><h1><picture><source media="(max-width:600px)" srcset="docs/cover-small.svg"><img src="docs/cover.svg" alt="CRM Reconcile. Catch a wrong branch in a balanced CRM migration and reverse a reviewed correction."></picture></h1></div>
+<div class="showcase"><h1><picture><source media="(max-width:600px)" srcset="docs/cover-small.svg"><img src="docs/cover.svg" alt="CRM Diff. Catch a wrong branch in a balanced CRM migration and reverse a reviewed correction."></picture></h1></div>
 <nav aria-label="Choose a case" hidden><button type="button" aria-controls="choice0"><span aria-hidden="true">01</span>See the mismatch</button><button type="button" aria-controls="choice1"><span aria-hidden="true">02</span>Lose a page</button><button type="button" aria-controls="choice2"><span aria-hidden="true">03</span>Lose the reply</button></nav>
 <div aria-live="polite" aria-atomic="true"><article id="choice0"><figure><div class="source">D7 / West</div><strong>$18,000</strong><p class="measure">at the wrong branch</p><div class="graphic"><div class="split" aria-hidden="true"><i style="flex-grow:1800000"></i><i style="flex-grow:1200000"></i></div><div class="keys"><span>Held <b>$18,000</b></span><span>Matched <b>$12,000</b></span></div></div><figcaption>The staged total still balances at $30,000.</figcaption></figure><div class="copy"><div class="eyebrow">01 / 03</div><h2>Hold D7 for the site steward</h2><p>The same D7 in both exports contributes $18,000. Its branch key changes from E to W. Its contact P1 still belongs to E. D8 accounts for the $12,000 that actually matches.</p><a href="examples/branch-move/staged/deals.csv">Staged deal rows</a></div></article>
 <article id="choice1"><figure><div class="source">Second import / Manifest</div><strong>No book</strong><p class="measure">0 of 1 staged pages received</p><div class="graphic"><ol class="trail"><li><span>Manifest</span><b>Incomplete</b></li><li><span>Population</span><b>UNVERIFIED</b></li><li><span>Write</span><b>Blocked</b></li></ol></div><figcaption>Recover the original page before comparing amounts.</figcaption></figure><div class="copy"><div class="eyebrow">02 / 03</div><h2>Stop before writing a comparison</h2><p>The separate import is missing a staged page. A zero residual would say nothing about the absent rows. Restore the full extract and compare it with the steward’s independent population.</p><a href="examples/import/exports/staged/manifest.json">Check the page counts</a></div></article>

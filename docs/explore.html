@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self' file:; font-src data:; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>CRM Reconcile · Pipeline ownership</title>
+<title>CRM Diff · Pipeline ownership</title>
 <style>
 :root{color-scheme:light;--ink:#122c35;--quiet:#49606b;--accent:#224fca;--rule:#c5d0d2;--m-state:140ms;--m-ease:ease-out}
 *{box-sizing:border-box}
@@ -42,7 +42,7 @@ footer{border-top:1px solid var(--rule);padding:14px 0;font-size:14px;color:var(
 </style>
 <link rel="stylesheet" href="design/fonts.css"><link rel="stylesheet" href="design/theme.css"></head>
 <body class="other">
-<header><h1>CRM Reconcile</h1><span>Offline example</span></header>
+<header><h1>CRM Diff</h1><span>Offline example</span></header>
 <main>
 <figure data-picture aria-label="Pipeline ownership">
 <div class="wide"><svg xmlns="http://www.w3.org/2000/svg" width="940" height="477" viewBox="0 0 940 477" role="img" aria-label="East has $18,000 and West $12,000 before import. The staged export assigns all $30,000 to West. D7 accounts for the $18,000 on hold.">
@@ -120,7 +120,7 @@ footer{border-top:1px solid var(--rule);padding:14px 0;font-size:14px;color:var(
 <article id="out2"><h2><span class="sr">Reconciled. </span>$18,000 stays on hold</h2><p>West has $12,000 matched. Ask the source steward for an independent site check before accepting a correction.</p></article></div>
 </fieldset>
 <details><summary>Reproduce the example</summary>
-<p>Run from the CRM Reconcile repository root. Each line runs independently on the included fictional data.</p><pre>python -B -m crm_reconcile.exposure</pre></details>
+<p>Run from the CRM Diff repository root. Each line runs independently on the included fictional data.</p><pre>python -B -m crm_reconcile.exposure</pre></details>
 <details><summary>Inspect the underlying values</summary>
 <p>Amounts ending in <code>_minor</code> use the currency’s smallest unit. Times ending in <code>_ms</code> are milliseconds.</p><pre>{
   &quot;changes&quot;: [

@@ -46,4 +46,4 @@ Keep this note in the approved internal system. Use a reference to restricted ev
 
 Count deals with a changed operating site per 1,000 migrated deals. Reconcile the separate held amount in each currency. Exclude approved moves only when you can show the authorization.
 
-[Map your data](bring-your-data.md) · [Operating limits](operator-guide.md) · [Return to CRM Reconcile](../README.md)
+[Map your data](bring-your-data.md) · [Operating limits](operator-guide.md) · [Return to CRM Diff](../README.md)

@@ -1,4 +1,4 @@
-# Safe use of CRM Reconcile
+# Safe use of CRM Diff
 
 This local example has no production access controls. Use the supplied fictional data first. For any later evaluation, confirm the right to process the exact input fields and define access, retention and deletion before collecting records. Use a trusted local folder with a separate output directory. Treat reports as sensitive. Never attach actual exports, credentials, database files or unredacted screenshots to an issue.
 

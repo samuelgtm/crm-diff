@@ -1,6 +1,6 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="CRM Reconcile · A balanced $30,000 migration still puts $18,000 on the wrong branch. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="CRM Diff · A balanced $30,000 migration still puts $18,000 on the wrong branch. Fictional example.">
 </picture></h1>
 
 [**Start here**](#try-the-migration) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Import guide](docs/private-import.md) &nbsp; · &nbsp; [Offline walkthrough](Review.html)
