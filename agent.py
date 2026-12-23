@@ -52,12 +52,18 @@ def absolute(value):
     return Path(os.path.abspath(value))
 
 
-def write(path, data, suffix):
+def destination(path, suffix):
     path = absolute(path)
     if (path.suffix.lower() != suffix or path.resolve() != path or path.is_relative_to(ROOT)
-            or not path.parent.is_dir() or path.exists()):
+            or not path.parent.is_dir() or path.exists() or any((p / ".git").exists() for p in path.parents)):
         raise Problem("OUTPUT_PATH", "Choose a new private " + suffix + " file outside the project.")
-    with path.open("xb") as stream:
+    return path
+
+
+def write(path, data, suffix):
+    target = destination(path, suffix)
+    with os.fdopen(os.open(target, os.O_CREAT | os.O_EXCL | os.O_WRONLY |
+                           getattr(os, "O_BINARY", 0), 0o600), "wb") as stream:
         stream.write(data)
 
 
@@ -221,6 +227,111 @@ def project(files, mapping, tool):
 
 
 
+def packet_id(spec, files, profile):
+    parts = [TOOL, spec["version"], {k: hashlib.sha256(v).hexdigest() for k, v in files.items()},
+             hashlib.sha256(profile).hexdigest() if profile is not None else None]
+    return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()
+
+
+def preflight(spec, args):
+    """Check the whole input list before review. Only expected paths and counts leave this step."""
+    folder = absolute(args.folder)
+    files, inventory, issues = {}, {}, []
+    size = 0
+
+    def flag(name, code, next_step, field=""):
+        issues.append(dict(file=name, field=field, reason=code, next=next_step))
+
+    for name, example in spec["inputs"].items():
+        try:
+            data = read(folder / name)
+        except (Problem, OSError):
+            flag(name, "INPUT_FILE", "Restore the regular file for the same cutoff. Check size and access.")
+            continue
+        size += len(data)
+        if size > 32 * 1024 * 1024:
+            flag(name, "SIZE", "Choose a smaller complete scope with matching controls.")
+            continue
+        files[name] = data
+        inventory[name] = {}
+        if not data.strip():
+            flag(name, "EMPTY", "Supply a complete export, including its required header or control fields.")
+        elif name.endswith(".json"):
+            try:
+                doc, template = decode(data), decode(read(ROOT / example))
+                if not isinstance(doc, dict) or doc.get("schema") != template.get("schema"):
+                    flag(name, "CONTRACT", "Check the document type and schema version against describe.")
+                elif "schema" not in template and set(doc) != set(template):
+                    flag(name, "FIELDS", "Reconcile the control fields against the template.")
+            except (ValueError, RecursionError):
+                flag(name, "JSON", "Check JSON formatting, duplicate fields and finite numbers.")
+    for name in CSV_FIELDS:
+        if name not in files or not files[name].strip():
+            continue
+        try:
+            rows = reader(files[name])
+            head = headers(rows, name)
+            count = 0
+            for count, row in enumerate(rows, 1):
+                if len(row) != len(head) or any("\0" in cell for cell in row):
+                    flag(name, "ROW_WIDTH", "Check field count and quoting at the listed logical row.", str(count + 1))
+                    break
+            else:
+                inventory[name]["rows"] = count
+                if not args.mapping and head != list(columns(files, name)):
+                    flag(name, "HEADERS", "Use map to review column names and order, then pass an approved profile.")
+        except (csv.Error, UnicodeError, Problem):
+            flag(name, "CSV", "Use a UTF-8 comma-separated export with distinct, nonempty headers.")
+        except (KeyError, ValueError, TypeError, AttributeError, RecursionError):
+            flag(name, "COLUMNS", "Restore the matching column definitions for this export.")
+    profile = None
+    if args.mapping and not issues:
+        try:
+            profile = read(absolute(args.mapping))
+            project(files, decode(profile), TOOL)
+        except (Problem, OSError, ValueError, KeyError, TypeError, AttributeError, csv.Error, RecursionError):
+            flag("mapping", "PROFILE", "Rebuild and approve the profile for these exact headers.")
+    ready = not issues
+    return record(state="READY" if ready else "UNVERIFIED", check="packet/1", edition=spec["version"],
+                  owner=spec["reviewer"], files=inventory, issues=issues, required=len(spec["inputs"]),
+                  packet_sha256=packet_id(spec, files, profile) if ready else None,
+                  reason="STRUCTURE_CHECKED" if ready else "CHECK_INPUTS",
+                  next="Run the review with the required controls. Readiness covers structure only." if ready
+                  else "Resolve all reported file issues and repeat preflight.")
+
+
+def guarded_run(spec, args):
+    if not getattr(args, "expect", None):
+        return evaluate(spec, args)
+    receipt = decode(read(absolute(args.expect)))
+    if (receipt.get("check") != "packet/1" or receipt.get("tool") != TOOL
+            or receipt.get("edition") != spec["version"] or receipt.get("state") != "READY"):
+        raise Problem("PREFLIGHT", "Use a ready preflight from this tool and edition.")
+    folder = absolute(args.folder)
+    files = snapshot(folder, spec)
+    profile = read(absolute(args.mapping)) if args.mapping else None
+    key = packet_id(spec, files, profile)
+    if key != receipt.get("packet_sha256"):
+        raise Problem("CHANGED", "Inputs or mapping changed. Review the export and run preflight again.")
+    # Review the exact checked bytes, including the mapping, even if a source file is replaced.
+    with tempfile.TemporaryDirectory(prefix="checked-") as tmp:
+        stage = Path(tmp) / "inputs"
+        for name, data in files.items():
+            path = stage / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        options = argparse.Namespace(**vars(args))
+        options.folder = str(stage)
+        if profile is not None:
+            options.mapping = str(Path(tmp) / "profile.json")
+            Path(options.mapping).write_bytes(profile)
+        result = evaluate(spec, options)
+    if files != snapshot(folder, spec) or (profile is not None and read(absolute(args.mapping)) != profile):
+        raise Problem("CHANGED", "The export changed during review. Use one frozen packet.")
+    result["packet_sha256"] = key
+    return result
+
+
 def evaluate(spec, args):
     if args.command == "example":
         return run_engine(spec, ["--example"], "example")
@@ -291,7 +402,7 @@ def action_csv(result):
     value = json.dumps(facts[signal], sort_keys=True) if signal else ""
     for item in result.get("issues") or [result]:
         row = [TOOL, result["state"], result.get("owner", ""), item.get("file", ""),
-               item.get("field", ""), item.get("reason", "REVIEW_REQUIRED"), signal, value, result.get("next", "")]
+               item.get("field", ""), item.get("reason", "REVIEW_REQUIRED"), signal, value, item.get("next", result.get("next", ""))]
         writer.writerow(["'" + v if v.lstrip().startswith(("=", "+", "-", "@")) and v != value else v for v in row])
     return buf.getvalue().encode("utf-8")
 
@@ -308,14 +419,19 @@ def main():
     run.add_argument("folder")
     run.add_argument("--at")
     run.add_argument("--slots")
+    run.add_argument("--expect", help="Require a matching READY preflight receipt.")
     run.set_defaults(mapping=None)
+    check = sub.add_parser("preflight", allow_abbrev=False, help="List structural input gaps without running the review.")
+    check.add_argument("folder")
+    check.set_defaults(mapping=None)
     if CSV_FIELDS:
         run.add_argument("--map", dest="mapping")
+        check.add_argument("--map", dest="mapping")
         sub.add_parser("map").add_argument("folder")
     diff = sub.add_parser("compare")
     diff.add_argument("before")
     diff.add_argument("after")
-    for name in ("run", "example", "compare", "map"):
+    for name in ("run", "example", "compare", "map", "preflight"):
         if name in sub.choices:
             sub.choices[name].add_argument("--save")
             if name != "compare":
@@ -335,13 +451,18 @@ def main():
             with target.open("xb") as out:
                 out.write(read(ROOT / src))
         return record(state="COPIED", fictional=True, files=list(spec["inputs"]))
+    for name, suffix in (("save", ".json"), ("actions", ".csv")):
+        if getattr(args, name, None):
+            destination(getattr(args, name), suffix)
     try:
-        if args.command == "map":
+        if args.command == "preflight":
+            result = preflight(spec, args)
+        elif args.command == "map":
             result = suggest(snapshot(absolute(args.folder), spec), TOOL)
         elif args.command == "compare":
             result = compare(args, spec)
         else:
-            result = evaluate(spec, args)
+            result = guarded_run(spec, args)
     except Problem as error:
         if error.data["reason"] in ("CHANGED", "INPUT_FILE"):
             error.data["state"] = "UNVERIFIED"

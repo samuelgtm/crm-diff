@@ -13,6 +13,7 @@ Run python -I -B -S handoff.py --example from the complete repository root. The 
 
 ## Agent interface
 
+- [Check the input packet](docs/agent-run.md#check-the-packet-before-review) with `python -I -B -S agent.py preflight ../packet --save ../ready.json`. Pass `--expect ../ready.json` to `run`. READY covers structure only.
 - [Run, compare and route decisions](docs/agent-run.md) with `python -I -B -S agent.py describe`. Read `state` before using any result.
 - [Task prompts and decision boundaries](docs/starter.md)
 - [Export templates and field meanings](docs/export-fields.md)

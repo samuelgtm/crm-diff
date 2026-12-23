@@ -48,11 +48,12 @@ Matching totals still leave a site dispute. If the staged page goes missing, wit
 
 **Bring these records.** Source and staged account, contact and deal exports with separate manifests. Include the field map, identity crosswalk, site registry and steward roster. [Field map](docs/bring-your-data.md#input-map) · [Next review](https://github.com/ai-gtm-co/revenue-skills)
 
-From this checkout, use Python 3.12. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. The second produces a local decision.
+From this checkout, use Python 3.12. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. [Preflight](docs/agent-run.md#check-the-packet-before-review) checks the inputs. The last command checks that the same files reached the decision.
 
 ~~~sh
 python -I -B -S agent.py init ../packets/crm-diff
-python -I -B -S agent.py run ../packets/crm-diff --save ../crm-diff-decision.json
+python -I -B -S agent.py preflight ../packets/crm-diff --save ../crm-diff-ready.json
+python -I -B -S agent.py run ../packets/crm-diff --expect ../crm-diff-ready.json --save ../crm-diff-decision.json
 ~~~
 
 **Expected result · `HOLD`.** The totals match but one issue remains. Follow the affected record through the crosswalk before signing off. A business hold exits with code 3.
