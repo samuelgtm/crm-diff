@@ -5,7 +5,7 @@
 
 **Before you switch CRMs, prove each opportunity still belongs to the right office.** A shared domain can join two branches incorrectly while row counts, deal values and currencies all reconcile.
 
-[Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+[Agent starter](docs/starter.md) · [CSV templates](docs/export-fields.md) · [Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Map the columns](docs/private-import.md) &nbsp; · &nbsp; [Identity logic](crm_reconcile/identity.py)
 
@@ -29,6 +29,20 @@ The fictional import balances at $30,000. One $18,000 opportunity moved to the w
 [Open Review.html locally to compare three decisions](Review.html) · [Inspect the numbers](docs/result.json)
 
 Open [the branch comparison](docs/explore.html) locally to trace D7. Compare the [original](examples/branch-move/source/deals.csv) and [staged](examples/branch-move/staged/deals.csv) rows. The amount matches. The branch key changes from E to W. West can account for $12,000. Hold the other $18,000 until the territory steward checks the approved site and primary contact.
+
+## Can the migration team sign off?
+
+Fictional replay with one change to the input.
+
+| Staged deals page | Present | Missing |
+| --- | --- | --- |
+| USD held | $46,500.01 | Unknown |
+| EUR reconciled | €18.24 | Unknown |
+| Review | [HOLD](docs/example-decision.json) | [UNVERIFIED](docs/changed-decision.json) |
+
+Matching totals still leave a site dispute. If the staged page goes missing, withdraw both figures and request the original page before considering cutover.
+
+[Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the pipeline route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#pipeline)
 
 ## Use your own data
 
