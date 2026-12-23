@@ -113,7 +113,7 @@ Count deals with a changed operating site per 1,000 migrated deals. Reconcile th
 
 [Compare both results and prepare the owner’s decision note](docs/decision-note.md)
 
-For a disputed office, take the case reference and original deadline into [Deal Triage](https://github.com/samuelgtm/deal-triage). The reviewer needs a separate queue with the supporting evidence.
+For a disputed office, take the case reference and original deadline into [Deal Triage](https://github.com/samuelgtm/lead-routing/tree/main/deal-triage). The reviewer needs a separate queue with the supporting evidence.
 
 ## Scope and feedback
 
