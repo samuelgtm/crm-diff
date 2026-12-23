@@ -5,6 +5,8 @@
 
 **Before you switch CRMs, prove each opportunity still belongs to the right office.** A shared domain can join two branches incorrectly while row counts, deal values and currencies all reconcile.
 
+[Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Map the columns](docs/private-import.md) &nbsp; · &nbsp; [Identity logic](crm_reconcile/identity.py)
 
 | Currency controls before cutover | What to expect |

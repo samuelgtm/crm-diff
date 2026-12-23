@@ -10,3 +10,7 @@
 - [Use and reporting](SECURITY.md) gives the privacy boundary.
 
 Run python -I -B -S handoff.py --example from the complete repository root. The program makes no external calls. The result has no authority. Never signal success on missing input, a business hold or an unverified source. A person must review each proposed change.
+
+## Agent interface
+
+- [Run, compare and route decisions](docs/agent-run.md) with `python -I -B -S agent.py describe`. Read `state` before using any result.
