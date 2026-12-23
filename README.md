@@ -44,6 +44,37 @@ Matching totals still leave a site dispute. If the staged page goes missing, wit
 
 [Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the pipeline route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#pipeline)
 
+## Reconcile a migration before cutover
+
+**Bring these records.** Source and staged account, contact and deal exports with separate manifests. Include the field map, identity crosswalk, site registry and steward roster. [Field map](docs/bring-your-data.md#input-map) · [Next review](https://github.com/ai-gtm-co/revenue-skills)
+
+From this checkout, use Python 3.12. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. The second produces a local decision.
+
+~~~sh
+python -I -B -S agent.py init ../packets/crm-diff
+python -I -B -S agent.py run ../packets/crm-diff --save ../crm-diff-decision.json
+~~~
+
+**Expected result · `HOLD`.** The totals match but one issue remains. Follow the affected record through the crosswalk before signing off. A business hold exits with code 3.
+
+For a real review, build a separate packet from one authorized export set. Replace every sample file together and use fresh output names. The required paths inside `crm-diff/` are `exports/crosswalk.json`, `exports/registry.json`, `exports/source/accounts.csv`, `exports/source/contacts.csv`, `exports/source/deals.csv`, `exports/source/manifest.json`, `exports/staged/accounts.csv`, `exports/staged/contacts.csv`, `exports/staged/deals.csv`, `exports/staged/manifest.json`, `map.json`, `steward/roster.json`.
+
+<details>
+<summary>Open this review in Revenue desk</summary>
+
+Use the matching [Revenue Skills installation](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md) alongside this checkout. Start here, then switch into the sibling directory.
+
+~~~sh
+cd ../revenue-skills
+python -I -B -S gtm.py workspace ../packets --out ../crm-diff-cut
+python -I -B -S gtm.py run-all ../crm-diff-cut --exports ../packets --only crm-diff --out ../crm-diff-checks
+python -I -B -S gtm.py dashboard ../crm-diff-cut --run ../crm-diff-checks --out ../crm-diff-desk.html
+~~~
+
+Open the local HTML file and select **Reviews** for the finding, next step and reviewer. Keep `crm-diff-checks/run.json` with the source cut. The [complete migration review](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md#migration) requires the other packets too.
+
+</details>
+
 ## Use your own data
 
 Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
