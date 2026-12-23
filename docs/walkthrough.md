@@ -22,7 +22,7 @@ python -B -m crm_reconcile explain --deal D8
 
 ## Prove the money moved once
 
-In the [exposure reader](../crm_reconcile/exposure.py), group each side by currency and owner. For each group calculate the staged amount less the original. East has −1,800,000 USD cents. West has +1,800,000. Their sum is zero. Adding the absolute movements gives $36,000 because the same deal has two legs. The value of the single affected deal is $18,000.
+In the [exposure reader](../crm_reconcile/exposure.py), group each side by currency and owner. For each group calculate the staged amount less the original. East loses $18,000 and West gains $18,000. Their sum is zero. Adding the absolute movements gives $36,000 because the same deal has two legs. The value of the single affected deal is $18,000.
 
 For each staged owner verify `matched + held = imported`. West has 1,200,000 matched and 1,800,000 held. Keep them in separate columns. A currency change creates a leg in each unit and must never be netted using an assumed exchange rate.
 

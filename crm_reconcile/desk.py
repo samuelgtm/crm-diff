@@ -91,6 +91,30 @@ def work(db: sqlite3.Connection, case: Case, access: Access, grant: dict, *, fin
                          due=item["due"], view=view, actions=actions, prior=record.get("decision"))
 
 
+def remember_assignments(db, case, access, grant, at):
+    """Keep the first deadline across operator grants for this exact source snapshot."""
+    db.execute("""CREATE TABLE IF NOT EXISTS case_assignments(
+        snapshot TEXT NOT NULL, reference TEXT NOT NULL, revision INTEGER NOT NULL,
+        operator TEXT NOT NULL, due TEXT NOT NULL, observed_at TEXT NOT NULL,
+        PRIMARY KEY(snapshot,reference,revision))""")
+    revision = grant["revision"]
+    for deal in sorted(access.visible):
+        ref = case.reference("deal", deal)
+        assignment = grant["queue"][deal]
+        due, owner = assignment["due"], assignment["owner"]
+        previous = db.execute("""SELECT revision, operator, due, observed_at FROM case_assignments
+            WHERE snapshot=? AND reference=? ORDER BY revision DESC LIMIT 1""", (case.signature, ref)).fetchone()
+        if previous:
+            require(previous[2] == due, "original_deadline_changed", 5)
+            require(revision > previous[0] or (revision == previous[0] and owner == previous[1]),
+                    "stale_assignment", 5)
+            if revision == previous[0]:
+                continue
+            require(at >= previous[3], "assignment_clock", 5)
+        db.execute("INSERT INTO case_assignments VALUES(?,?,?,?,?,?)",
+                   (case.signature, ref, revision, owner, due, at))
+
+
 def desk(folder: Path, trust: Path, db_path: Path, operator: str, at: str, *,
          ref: str | None = None, event: str | None = None, action: str | None = None,
          view: str | None = None, export: bool = False) -> dict[str, Any]:
@@ -112,12 +136,13 @@ def desk(folder: Path, trust: Path, db_path: Path, operator: str, at: str, *,
         db.execute("PRAGMA synchronous=FULL")
         db.execute("BEGIN IMMEDIATE")
         tables = {x[0] for x in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        require(tables <= {"corrections", "review_requests", "operator_events"}, "wrong_database", 5)
+        require(tables <= {"corrections", "review_requests", "operator_events", "case_assignments"}, "wrong_database", 5)
         start(db)
         db.execute(EVENTS)
         require(not db.execute("SELECT 1 FROM operator_events WHERE snapshot<>? LIMIT 1",
                                (case.signature,)).fetchone(), "different_snapshot", 5)
         status(db, case)
+        remember_assignments(db, case, access, grant, at)
         fingerprint = digest([case.signature, operator, ref, event, action, view])
         prior = db.execute("SELECT grant, reference, fingerprint, receipt FROM operator_events WHERE event=?",
                            (event,)).fetchone() if event else None

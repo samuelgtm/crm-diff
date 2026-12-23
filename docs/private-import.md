@@ -66,3 +66,11 @@ Use the same command **without** `--out` for a decision. Keep the same database 
 Never send any of these commands to a CRM. Read the redacted queue in the protected local folder. A new action needs a current view and a new event ID.
 
 The operator's visible queue can be empty even when other people still owe work. A complete owner-level comparison and current evidence are required at close. Authorize again on read, export, event replay and correction. Exit 2 means invalid input, 3 means completed hold, 4 means unresolved evidence and 5 means stale access, unavailable storage or a conflicting action. No exit code authorizes a live write.
+
+## Transfer a disputed deal
+
+Use the desk export command above to save the original operator’s queue as `first.json`. Store it privately. A steward issues a higher grant revision for the receiving reviewer. Preserve the same evidence, case reference and original deadline. Export the receiving reviewer’s queue as `current.json` from the same book and desk database. Never change the raw export to force a transfer.
+
+Use [Deal Triage](https://github.com/samuelgtm/deal-triage) to compare the two queues. The receiving reviewer needs a review slot and current access. If the reviewer records a correction, preserve the decision readback and use [Approval Graph](https://github.com/MotiveGraph/approval-graph) to identify affected approvals. The operator key and transfer file cannot authenticate a person. Recheck the staged export separately before any cutover.
+
+The database remembers the first assignment it observes per snapshot. When upgrading an older book, reconcile the original due time against independent records before the first run. A new snapshot is a new comparison. Never join cases on a matching amount alone.

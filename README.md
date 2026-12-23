@@ -13,6 +13,8 @@
 | **Read** | Amounts eligible for cutover, disputed records and unexplained gaps by currency. |
 | **Migration steward** | Have the migration owner resolve each site conflict. Reconcile a second export before moving ownership. |
 
+Run `python -I -B -S handoff.py --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
+
 ## Where the $18,000 moved
 
 The fictional import balances at $30,000. One $18,000 opportunity moved to the wrong office. The contact stayed in East while the staged deal moved to West.
@@ -52,6 +54,10 @@ python -I -B -S handoff.py --example
 Expect `HOLD` and exit 3. Inspect held records, missing keys and the independent site map before cutover.
 
 [Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
+
+## Keep a disputed deal on its original clock
+
+When the territory changes hands, keep the same private desk database. The [review desk](crm_reconcile/desk.py) records the first observed deadline and rejects a later grant that silently extends it. [Follow the case through reassignment and approval review](docs/private-import.md#transfer-a-disputed-deal).
 
 ## Try the migration
 

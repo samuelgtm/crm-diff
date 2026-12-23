@@ -13,7 +13,7 @@ In the second fictional import, two subsidiaries share the same parent and domai
 | [Source deal](../examples/import/exports/source/deals.csv) | FX9001 has LOC01 and LOC02 as associated accounts. | Association alone cannot establish which is primary. |
 | [Staged deal](../examples/import/exports/staged/deals.csv) | SQ11 names LOC02 and CX1. | The destination considers this a valid account ID. |
 | [Staged contact](../examples/import/exports/staged/contacts.csv) | CX1 belongs to LOC01. | A separate relationship contradicts the deal assignment. |
-| [Approved obligation](../examples/controls/obligations.csv) | FX9001 belongs to LOC01 for 4,650,001 USD cents. | The disputed amount is $46,500.01. Preserve the original deadline. |
+| [Approved obligation](../examples/controls/obligations.csv) | The steward assigns the $46,500.01 deal to LOC01. | The disputed amount is $46,500.01. Preserve the original deadline. |
 
 Review the [alias map and primary choices](../examples/import/steward/roster.json) before treating the native keys as the same record. A separate euro deal has a different amount and currency. Never use one currency to offset another.
 
