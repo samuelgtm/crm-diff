@@ -5,7 +5,7 @@
     "Population against the steward roster",
     "Per-currency balance and held exposure"
   ],
-  "edition": "0.3.0",
+  "edition": "0.4.0",
   "external_actions": 0,
   "facts": {
     "currency_minor": {
@@ -30,7 +30,7 @@
     "population_issues": 0,
     "raw_totals_match": true
   },
-  "input_sha256": "8458b45a091cb5e442c7e693328dd8dd6110088aad7b2c017862f242f8bf4dc6",
+  "input_sha256": "7e28e56c7e679bdd2c134c672621627c10d21a804e23e246cc22a4217cacaa16",
   "mode": "example",
   "next": "Inspect held records, missing keys and the independent site map before cutover.",
   "owner": "Migration steward",

@@ -42,7 +42,7 @@
       "uniqueItems": true
     },
     "edition": {
-      "const": "0.3.0"
+      "const": "0.4.0"
     },
     "external_actions": {
       "const": 0

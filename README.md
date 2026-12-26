@@ -5,6 +5,12 @@
 
 **Before you switch CRMs, prove each opportunity still belongs to the right office.** A shared domain can join two branches incorrectly while row counts, deal values and currencies all reconcile.
 
+```sh
+python -I -B -S handoff.py --example --brief
+```
+
+**HOLD (3).** Both currency totals reconcile. One deal still belongs to the wrong office. Resolve that link before cutover. Run locally with Python 3.12.
+
 [Agent starter](docs/starter.md) · [CSV templates](docs/export-fields.md) · [Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Map the columns](docs/private-import.md) &nbsp; · &nbsp; [Identity logic](crm_reconcile/identity.py)
@@ -149,7 +155,7 @@ For a disputed office, take the case reference and original deadline into [Deal 
 
 ## Scope and feedback
 
-Version 0.3.0. All worked records are fictional. Original material is covered by the [MIT license](LICENSE). See the [scope and exclusions](NOTICE.md). Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
+Version 0.4.0. All worked records are fictional. [MIT license](LICENSE) · [Scope and exclusions](NOTICE.md). Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
 
 [Type and illustration notices](docs/design/README.md)
 

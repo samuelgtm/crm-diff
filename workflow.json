@@ -46,6 +46,6 @@
   "schema": "revenue-workflow/1",
   "scope": "local-only",
   "telemetry": false,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "workflow": "crm-migration-audit"
 }

@@ -2,6 +2,14 @@
 
 > Decide whether a paired CRM export can go to cutover review.
 
+## Version 0.4.0
+
+- Start in the complete repository or extracted release with `python -I -B -S handoff.py --example --brief` using Python 3.12. This example requires no account.
+- [Agent entry](agent.py) uses Python 3.12. Run `python -I -B -S agent.py example` for a machine-readable decision.
+- Compare the commercial owners and amounts in two consecutive CRM cuts. Run `python -I -B -S commercial.py examples/commercial --brief`.
+- [License](LICENSE) · [Scope and exclusions](NOTICE.md) · [Report a discrepancy](CONTRIBUTING.md)
+- Keep source data private. REVIEW (0) requires a person. HOLD (3) and UNVERIFIED (4) are completed business outcomes. INVALID (2) means the input needs repair. No result grants authority to act.
+
 ## Local use
 
 - [Operating contract](workflow.json) lists files, parameters, commands and outcomes.

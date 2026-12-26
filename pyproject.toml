@@ -1,6 +1,6 @@
 [project]
 name = "crm-reconcile"
-version = "0.3.0"
+version = "0.4.0"
 description = "Review CRM migrations that balance financially but break relationships"
 requires-python = ">=3.12,<3.13"
 dependencies = []
