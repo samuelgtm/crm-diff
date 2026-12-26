@@ -1,0 +1,14 @@
+{
+  "schema": "commercial-cuts/1",
+  "scope": "demo-ledger",
+  "prior": {
+    "revision": 6,
+    "at": "2026-11-02T12:00:00Z",
+    "count": 2
+  },
+  "current": {
+    "revision": 7,
+    "at": "2026-11-03T12:00:00Z",
+    "count": 2
+  }
+}

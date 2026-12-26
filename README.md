@@ -152,3 +152,23 @@ For a disputed office, take the case reference and original deadline into [Deal 
 Version 0.3.0. All worked records are fictional. Original material is covered by the [MIT license](LICENSE). See the [scope and exclusions](NOTICE.md). Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
 
 [Type and illustration notices](docs/design/README.md)
+
+## Did the commercial owner change?
+
+```sh
+python -I -B -S commercial.py examples/commercial --brief
+python -I -B -S commercial.py examples/commercial --review examples/commercial-review.json --save ../owner-event.json --brief
+```
+
+The first command identifies a transfer on the second line of both exports and exits 3. The second uses a fictional steward decision to bind that exact change. The [approval graph](https://github.com/MotiveGraph/approval-graph#which-approvals-reopen) reads the event to trace dependent reviews.
+
+For a private comparison use the [cut controls](examples/commercial/cuts.json) and two UTF-8 files named `prior.csv` and `current.csv`. Supply the same independently counted deal population, stable opaque scope, consecutive revisions and increasing UTC cut times. This comparison covers owner, currency and amount. Use the migration controls for additions, deletions or site changes.
+
+| Field | Accepted headers |
+| --- | --- |
+| Deal | `deal_id`, `Deal ID`, `Opportunity ID`, `Record ID`, `Id` |
+| Commercial owner | `deal_owner_id`, `Deal owner ID`, `Opportunity Owner ID`, `OwnerId`, `hubspot_owner_id` |
+| Amount in major units | `amount` or `Amount` with a decimal point and up to two fractional digits |
+| Currency | `currency`, `Currency`, `CurrencyIsoCode`, `Deal currency code` with USD, EUR, CAD or GBP |
+
+Use one matching header per field and one row per deal, up to 10,000 records. A branch owner, review assignee or display name cannot stand in for a seller ID. Inspect both rows, check the independent record of the decision and supply a separate [review](examples/commercial-review.json) for a single event. Preserve exact bytes. Even an unrelated change in an input file invalidates the old event. The hash binds evidence to a decision supplied by the operator. It cannot authenticate a reviewer. Keep receipts private, including opaque references, amounts and clock times.
