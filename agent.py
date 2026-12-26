@@ -294,6 +294,8 @@ def preflight(spec, args):
     ready = not issues
     return record(state="READY" if ready else "UNVERIFIED", check="packet/1", edition=spec["version"],
                   owner=spec["reviewer"], files=inventory, issues=issues, required=len(spec["inputs"]),
+                  coverage=dict(scope="structure_only", identity="unchecked", completeness="unverified",
+                                signoff=False),
                   packet_sha256=packet_id(spec, files, profile) if ready else None,
                   reason="STRUCTURE_CHECKED" if ready else "CHECK_INPUTS",
                   next="Run the review with the required controls. Readiness covers structure only." if ready

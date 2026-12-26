@@ -64,3 +64,7 @@ python -I -B -S agent.py compare ../first.json ../second.json
 Repeat any mapping option on both runs. Compare checks tool, edition, input mode and declared currency. It lists changed facts by field path and gives integer deltas in the original units. Review the period and population yourself. A difference alone cannot establish what caused it.
 
 [Run connected reviews](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md) with the `pipeline` route in Revenue Skills. All steps are local and require human review.
+
+## What the input check proves
+
+READY covers the listed paths, file structure and reviewed header map. The receipt identifies the bytes checked. It cannot tell whether a report filter omitted a page, an ID list came from the same export or the right person approved a change. Compare scope, cutoff, currencies and membership against a separate source. Keep the operator decision and any write approval separate.
