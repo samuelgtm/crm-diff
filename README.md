@@ -149,6 +149,6 @@ For a disputed office, take the case reference and original deadline into [Deal 
 
 ## Scope and feedback
 
-Version 0.3.0. All worked records are fictional. No open-source license is supplied for the original work. Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
+Version 0.3.0. All worked records are fictional. Original material is covered by the [MIT license](LICENSE). See the [scope and exclusions](NOTICE.md). Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
 
 [Type and illustration notices](docs/design/README.md)
