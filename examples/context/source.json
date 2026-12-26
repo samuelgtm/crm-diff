@@ -1,0 +1,239 @@
+{
+  "schema": "fact-source/1",
+  "scope": "fictional-north",
+  "deal_id": "sample-17",
+  "records": [
+    {
+      "id": "owner-1",
+      "cut_id": "edition-2",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "owner",
+      "value": "seller-a",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-02T00:00:00Z",
+      "supersedes": null
+    },
+    {
+      "id": "reviewer-1",
+      "cut_id": "edition-2",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "reviewer",
+      "value": "desk-a",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-02T00:00:00Z",
+      "supersedes": null
+    },
+    {
+      "id": "price_minor-1",
+      "cut_id": "edition-2",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "price_minor",
+      "value": 12500,
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-02T00:00:00Z",
+      "supersedes": null
+    },
+    {
+      "id": "seats-1",
+      "cut_id": "edition-2",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "seats",
+      "value": 12,
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-02T00:00:00Z",
+      "supersedes": null
+    },
+    {
+      "id": "quote-1",
+      "cut_id": "edition-2",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "quote",
+      "value": "q17-v1",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-02T00:00:00Z",
+      "supersedes": null
+    },
+    {
+      "id": "policy-1",
+      "cut_id": "edition-2",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "policy",
+      "value": "standard-v3",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-02T00:00:00Z",
+      "supersedes": null
+    },
+    {
+      "id": "unit-1",
+      "cut_id": "edition-2",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "unit",
+      "value": "USD-cent",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-02T00:00:00Z",
+      "supersedes": null
+    },
+    {
+      "id": "options-1",
+      "cut_id": "edition-2",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "options",
+      "value": {
+        "base": {
+          "revision": "v1",
+          "price_minor": 12500,
+          "rival": false
+        }
+      },
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-02T00:00:00Z",
+      "supersedes": null
+    },
+    {
+      "id": "schedule-1",
+      "cut_id": "edition-2",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "schedule",
+      "value": {
+        "onboarding": {
+          "start": "2027-01-13T00:00:00Z",
+          "end": "2027-01-14T00:00:00Z"
+        }
+      },
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-02T00:00:00Z",
+      "supersedes": null
+    },
+    {
+      "id": "expiry-1",
+      "cut_id": "edition-2",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "expiry",
+      "value": "2027-01-12T00:00:00Z",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-02T00:00:00Z",
+      "supersedes": null
+    },
+    {
+      "id": "sso-1",
+      "cut_id": "edition-2",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "sso",
+      "value": true,
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-02T00:00:00Z",
+      "supersedes": null
+    },
+    {
+      "id": "marketing-1",
+      "cut_id": "edition-2",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "marketing",
+      "value": true,
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-02T00:00:00Z",
+      "supersedes": null
+    },
+    {
+      "id": "reviewer-2",
+      "cut_id": "edition-6",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "reviewer",
+      "value": "desk-b",
+      "valid_from": "2027-01-05T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-06T00:00:00Z",
+      "supersedes": "reviewer-1"
+    },
+    {
+      "id": "owner-2",
+      "cut_id": "edition-7",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "owner",
+      "value": "seller-b",
+      "valid_from": "2027-01-04T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-07T00:00:00Z",
+      "supersedes": "owner-1"
+    },
+    {
+      "id": "seats-2",
+      "cut_id": "edition-8",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "seats",
+      "value": 9,
+      "valid_from": "2027-01-03T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-08T00:00:00Z",
+      "supersedes": "seats-1"
+    },
+    {
+      "id": "price_minor-2",
+      "cut_id": "edition-8",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "price_minor",
+      "value": 11900,
+      "valid_from": "2027-01-03T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-08T00:00:00Z",
+      "supersedes": "price_minor-1"
+    },
+    {
+      "id": "marketing-2",
+      "cut_id": "edition-8",
+      "candidates": [
+        "sample-17"
+      ],
+      "predicate": "marketing",
+      "value": false,
+      "valid_from": "2027-01-03T00:00:00Z",
+      "valid_to": null,
+      "observed_at": "2027-01-08T00:00:00Z",
+      "supersedes": "marketing-1"
+    }
+  ]
+}
