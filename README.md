@@ -23,6 +23,8 @@ python -I -B -S handoff.py --example --brief
 
 Run `python -I -B -S handoff.py --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
 
+[Measure migration size and commercial cut limits](docs/scale.md)
+
 ## Where the $18,000 moved
 
 The fictional import balances at $30,000. One $18,000 opportunity moved to the wrong office. The contact stayed in East while the staged deal moved to West.
