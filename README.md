@@ -11,6 +11,10 @@ python -I -B -S handoff.py --example --brief
 
 **HOLD (3).** Both currency totals reconcile. One deal still belongs to the wrong office. Resolve that link before cutover. Run locally with Python 3.12.
 
+**Try with a coding agent**
+
+> Use the migration example to find the deal attached to the wrong office. Explain why the totals still match and give the steward the source evidence needed before cutover.
+
 [Agent starter](docs/starter.md) · [CSV templates](docs/export-fields.md) · [Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Map the columns](docs/private-import.md) &nbsp; · &nbsp; [Identity logic](crm_reconcile/identity.py)
