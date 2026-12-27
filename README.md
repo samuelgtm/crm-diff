@@ -17,6 +17,8 @@ python -I -B -S handoff.py --example --brief
 
 [Agent starter](docs/starter.md) · [CSV templates](docs/export-fields.md) · [Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
+**When did the correction become known?** Two fictional logs show 21 and 34 seats. Either entry could belong to Pier or Hill. [Replay the steward’s decision](docs/correction.md) for April 5. Change only the recording cutoff to see why Pier stays on hold until April 7.
+
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Map the columns](docs/private-import.md) &nbsp; · &nbsp; [Identity logic](crm_reconcile/identity.py)
 
 | Currency controls before cutover | What to expect |

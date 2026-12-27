@@ -1,0 +1,50 @@
+{
+  "source": {
+    "schema": "fact-source/1",
+    "scope": "fictional-kite",
+    "deal_id": "kite-pier",
+    "records": [
+      {
+        "id": "order-31",
+        "cut_id": "order-book",
+        "candidates": ["kite-pier"],
+        "predicate": "seats",
+        "value": 16,
+        "valid_from": "2027-04-01T00:00:00Z",
+        "valid_to": null,
+        "observed_at": "2027-04-01T09:00:00Z",
+        "supersedes": null
+      },
+      {
+        "id": "line-72",
+        "cut_id": "amendment-log",
+        "candidates": ["kite-pier", "kite-hill"],
+        "predicate": "seats",
+        "value": 21,
+        "valid_from": "2027-04-02T00:00:00Z",
+        "valid_to": "2027-05-01T00:00:00Z",
+        "observed_at": "2027-04-03T10:00:00Z",
+        "supersedes": null
+      },
+      {
+        "id": "row-98",
+        "cut_id": "provisioning-log",
+        "candidates": ["kite-hill", "kite-pier"],
+        "predicate": "seats",
+        "value": 34,
+        "valid_from": "2027-04-02T00:00:00Z",
+        "valid_to": "2027-05-01T00:00:00Z",
+        "observed_at": "2027-04-04T12:00:00Z",
+        "supersedes": null
+      }
+    ]
+  },
+  "decision": {
+    "id": "review-8",
+    "reviewer": "steward-4",
+    "observed_at": "2027-04-07T15:00:00Z",
+    "reason": "The signed site schedule lists line-72 at Pier and row-98 at Hill.",
+    "links": {"line-72": "kite-pier", "row-98": "kite-hill"},
+    "source_sha256": "6baaf71a5ab02a9ca1de3394937e3ba84e6b1acc18a1addebdd93b2bb5537dd3"
+  }
+}
