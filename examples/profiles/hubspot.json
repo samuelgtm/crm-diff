@@ -1,0 +1,53 @@
+{
+  "schema": "deal-export/1",
+  "profile": "hubspot-deal/1",
+  "batch": "demo-hubspot-7",
+  "scope": "demo-ledger",
+  "cut_id": "demo-cut-7",
+  "as_of": "2026-11-03T12:00:00Z",
+  "known_at": "2026-11-04T12:00:00Z",
+  "population": "full",
+  "pages": [
+    {
+      "number": 1,
+      "cursor": null,
+      "next": "page-2",
+      "rows": [
+        {
+          "hs_object_id": "1026",
+          "hubspot_owner_id": "501",
+          "amount": "8000.0",
+          "deal_currency_code": "EUR",
+          "archived": false,
+          "effective_at": "2026-11-01T05:30:00Z",
+          "observed_at": "2026-11-01T06:30:00Z"
+        },
+        {
+          "hs_object_id": "1025",
+          "hubspot_owner_id": "502",
+          "amount": "12500",
+          "deal_currency_code": "USD",
+          "archived": false,
+          "effective_at": "2026-11-03T12:00:00Z",
+          "observed_at": "2026-11-04T12:00:00Z"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "cursor": "page-2",
+      "next": null,
+      "rows": [
+        {
+          "hs_object_id": "1027",
+          "hubspot_owner_id": null,
+          "amount": null,
+          "deal_currency_code": null,
+          "archived": true,
+          "effective_at": "2026-11-03T00:15:00Z",
+          "observed_at": "2026-11-03T00:20:00Z"
+        }
+      ]
+    }
+  ]
+}

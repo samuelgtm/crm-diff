@@ -1,0 +1,71 @@
+{
+  "schema": "deal-coverage/1",
+  "scope": "demo-ledger",
+  "cut_id": "demo-cut-7",
+  "as_of": "2026-11-03T12:00:00Z",
+  "known_at": "2026-11-04T12:00:00Z",
+  "population": "full",
+  "deals": [
+    {
+      "id": "D25",
+      "salesforce": "SF-25",
+      "hubspot": "1025",
+      "warehouse": "W025",
+      "deleted": false
+    },
+    {
+      "id": "D26",
+      "salesforce": "SF-26",
+      "hubspot": "1026",
+      "warehouse": "W026",
+      "deleted": false
+    },
+    {
+      "id": "D27",
+      "salesforce": "SF-27",
+      "hubspot": "1027",
+      "warehouse": "W027",
+      "deleted": true
+    }
+  ],
+  "sellers": [
+    {
+      "id": "R1",
+      "salesforce": "SF-A",
+      "hubspot": "501",
+      "warehouse": "WA"
+    },
+    {
+      "id": "R2",
+      "salesforce": "SF-B",
+      "hubspot": "502",
+      "warehouse": "WB"
+    }
+  ],
+  "sources": {
+    "salesforce": {
+      "batch": "demo-salesforce-7",
+      "mapping_sha256": "2dac543011f1ec19acd1f7d48ecdaf05a07a18b87ee690ba7cacb4bfd44e6819",
+      "page_sha256": [
+        "5447db36b263b34dae247525235327bf1eb20f9eae47b8dab5152d2d92c5bfcf",
+        "af2a266fc00d9e6decfc05e3a1534d5b9c4936d97db6b9c1edf716013a633e10",
+        "980466174a4cfc56c7593282a814f98fe9bb622d4723176a6b4c73b35d119471"
+      ]
+    },
+    "hubspot": {
+      "batch": "demo-hubspot-7",
+      "mapping_sha256": "32405dcd961461af32620d9978a11a7b3d926fbbc52e1a6fde905378af1fdd4b",
+      "page_sha256": [
+        "271bd5b7f4029034485070b3f3c1cee15837eb21339c25bc5059fb75bb6af927",
+        "ada3cf5b2a4b9e21e2fa7a2220fb01b8094c62ae86eb0b5451efc0c4620d323d"
+      ]
+    },
+    "warehouse": {
+      "batch": "demo-warehouse-7",
+      "mapping_sha256": "3629a447f0cf58f1d849970f3cce595051fa6ac3203ef5c7073bfca49d21cabd",
+      "page_sha256": [
+        "df4049ac8c52e952c8467bfaf847ef0d79a739f07c66ee30df10d1350460b957"
+      ]
+    }
+  }
+}

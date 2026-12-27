@@ -1,0 +1,46 @@
+{
+  "schema": "deal-export/1",
+  "profile": "warehouse-deal/1",
+  "batch": "demo-warehouse-7",
+  "scope": "demo-ledger",
+  "cut_id": "demo-cut-7",
+  "as_of": "2026-11-03T12:00:00Z",
+  "known_at": "2026-11-04T12:00:00Z",
+  "population": "full",
+  "pages": [
+    {
+      "number": 1,
+      "cursor": null,
+      "next": null,
+      "rows": [
+        {
+          "deal_key": "W027",
+          "seller_key": null,
+          "amount_minor": null,
+          "currency": null,
+          "is_deleted": true,
+          "effective_at": "2026-11-03T00:15:00Z",
+          "observed_at": "2026-11-03T00:20:00Z"
+        },
+        {
+          "deal_key": "W026",
+          "seller_key": "WA",
+          "amount_minor": 800000,
+          "currency": "EUR",
+          "is_deleted": false,
+          "effective_at": "2026-11-01T05:30:00Z",
+          "observed_at": "2026-11-01T06:30:00Z"
+        },
+        {
+          "deal_key": "W025",
+          "seller_key": "WB",
+          "amount_minor": 1250000,
+          "currency": "USD",
+          "is_deleted": false,
+          "effective_at": "2026-11-03T12:00:00Z",
+          "observed_at": "2026-11-04T12:00:00Z"
+        }
+      ]
+    }
+  ]
+}

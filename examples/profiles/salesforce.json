@@ -1,0 +1,60 @@
+{
+  "schema": "deal-export/1",
+  "profile": "salesforce-opportunity/1",
+  "batch": "demo-salesforce-7",
+  "scope": "demo-ledger",
+  "cut_id": "demo-cut-7",
+  "as_of": "2026-11-03T12:00:00Z",
+  "known_at": "2026-11-04T12:00:00Z",
+  "population": "full",
+  "pages": [
+    {
+      "number": 1,
+      "cursor": null,
+      "next": "page-2",
+      "rows": [
+        {
+          "Id": "SF-25",
+          "OwnerId": "SF-B",
+          "Amount": "12500.00",
+          "CurrencyIsoCode": "USD",
+          "IsDeleted": false,
+          "EffectiveAt__c": "2026-11-03T07:00:00-05:00",
+          "ObservedAt__c": "2026-11-04T07:00:00-05:00"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "cursor": "page-2",
+      "next": "page-3",
+      "rows": [
+        {
+          "Id": "SF-27",
+          "OwnerId": null,
+          "Amount": null,
+          "CurrencyIsoCode": null,
+          "IsDeleted": true,
+          "EffectiveAt__c": "2026-11-02T19:15:00-05:00",
+          "ObservedAt__c": "2026-11-02T19:20:00-05:00"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "cursor": "page-3",
+      "next": null,
+      "rows": [
+        {
+          "Id": "SF-26",
+          "OwnerId": "SF-A",
+          "Amount": "8000.00",
+          "CurrencyIsoCode": "EUR",
+          "IsDeleted": false,
+          "EffectiveAt__c": "2026-11-01T01:30:00-04:00",
+          "ObservedAt__c": "2026-11-01T01:30:00-05:00"
+        }
+      ]
+    }
+  ]
+}
