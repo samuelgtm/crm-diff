@@ -167,6 +167,10 @@ Version 0.4.0. All worked records are fictional. [MIT license](LICENSE) · [Scop
 
 [Type and illustration notices](docs/design/README.md)
 
+## Which reviews change when the order shrinks?
+
+East corrects twelve seats to nine. Pricing reopens, SSO stays approved and Harbor keeps its own price. The contact hold still applies. Run `python -I -B -S deal_replay.py` to verify [40 fictional histories and 120 independent edits](docs/deal-replay.md). The export includes the expected decisions for each input.
+
 ## Did the commercial owner change?
 
 ```sh
