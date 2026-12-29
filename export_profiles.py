@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import sys
+from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from crm_reconcile.inputs import (CURRENCIES, Reject, digest, key, money, natural, parse_time,
@@ -22,6 +23,25 @@ PROFILES = {
     "warehouse": dict(version="warehouse-deal/1", unit="minor", fields=dict(
         deal="deal_key", seller="seller_key", amount="amount_minor", currency="currency",
         deleted="is_deleted", effective_at="effective_at", observed_at="observed_at")),
+}
+CRM_PROFILES = {
+    "salesforce": PROFILES["salesforce"],
+    "hubspot": PROFILES["hubspot"],
+    "zoho": dict(version="zoho-deal/1", unit="decimal", fields=dict(
+        deal="id", seller="Owner_Id", amount="Amount", currency="Currency",
+        deleted="Deleted", effective_at="Effective_At", observed_at="Observed_At")),
+}
+
+
+class Mode(NamedTuple):
+    profiles: dict
+    control_schema: str
+    report_schema: str
+
+
+MODES = {
+    "warehouse": Mode(PROFILES, "deal-coverage/1", "deal-reconciliation/1"),
+    "three-crm": Mode(CRM_PROFILES, "deal-coverage/2", "deal-reconciliation/2"),
 }
 CUT = "scope cut_id as_of known_at population"
 MAX_ROWS = 10_000
@@ -49,12 +69,13 @@ def fingerprint(value):
     return value
 
 
-def links(rows, kind, scope):
+def links(rows, kind, scope, profiles=PROFILES):
     require(type(rows) is list and 1 <= len(rows) <= MAX_ROWS, "roster_size")
-    maps = {name: {} for name in PROFILES}
+    maps = {name: {} for name in profiles}
+    fields = "id " + " ".join(profiles) + (" deleted" if kind == "deal" else "")
     roster = {}
     for row in rows:
-        shape(row, "id salesforce hubspot warehouse" + (" deleted" if kind == "deal" else ""))
+        shape(row, fields)
         ref = kind + "-" + digest([scope, kind, key(row["id"])])[:24]
         require(ref not in roster, "duplicate_canonical_id", 4)
         if kind == "deal":
@@ -132,30 +153,37 @@ def snapshot(doc, profile, expected, cut, deals, sellers, roster):
     return facts, evidence
 
 
-def reconcile(control, sources, expect):
+def reconcile(control, sources, expect, *, mode="warehouse", expect_population=None):
+    require(mode in MODES, "invalid_mode")
+    profiles, control_schema, report_schema = MODES[mode]
+    if expect_population is not None:
+        fingerprint(expect_population)
     require(digest(control) == fingerprint(expect), "control_changed", 4)
     shape(control, "schema deals sellers sources " + CUT)
-    require(control["schema"] == "deal-coverage/1", "control_version")
+    require(control["schema"] == control_schema, "control_version")
     require(control["population"] == "full", "partial_population", 4)
     require(utc(control["as_of"]) <= utc(control["known_at"]), "invalid_cut")
     key(control["cut_id"])
     scope = digest(["commercial", key(control["scope"])])
-    deals, roster = links(control["deals"], "deal", scope)
-    sellers, _ = links(control["sellers"], "seller", scope)
-    shape(control["sources"], " ".join(PROFILES))
-    require(set(sources) == set(PROFILES), "incomplete_sources", 4)
+    deals, roster = links(control["deals"], "deal", scope, profiles)
+    sellers, _ = links(control["sellers"], "seller", scope, profiles)
+    shape(control["sources"], " ".join(profiles))
+    require(set(sources) == set(profiles), "incomplete_sources", 4)
     population, evidence = None, {}
-    for name, profile in PROFILES.items():
+    for name, profile in profiles.items():
         facts, evidence[name] = snapshot(sources[name], profile, control["sources"][name], control,
                                          deals[name], sellers[name], roster)
         if population is None:
             population = facts
         require(facts == population, "population_mismatch", 4)
+    population_sha256 = digest(population)
+    if expect_population is not None:
+        require(population_sha256 == expect_population, "population_changed", 4)
     deleted = sum(roster.values())
-    result = dict(schema="deal-reconciliation/1", state="REVIEW", certified=True, authority="none",
+    result = dict(schema=report_schema, state="REVIEW", certified=True, authority="none",
                   external_actions=0, control_sha256=expect, scope=scope, as_of=control["as_of"],
                   known_at=control["known_at"], active=len(roster) - deleted, deleted=deleted,
-                  population=population, population_sha256=digest(population), evidence=evidence)
+                  population=population, population_sha256=population_sha256, evidence=evidence)
     return dict(result, sha256=digest(result))
 
 
@@ -170,19 +198,25 @@ def load(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--mode", choices=MODES, default="warehouse",
+                        help="Compare Salesforce and HubSpot with the warehouse (default) or Zoho (three-crm).")
     parser.add_argument("--control", required=True, type=Path)
     parser.add_argument("--expect", required=True, help="Independently retained coverage JSON digest.")
+    parser.add_argument("--expect-population", metavar="SHA256",
+                        help="Independently retained canonical population digest for this scope and cut.")
     args = parser.parse_args()
+    mode = MODES[args.mode]
     try:
         control = load(args.control)
-        docs = {name: load(args.folder / (name + ".json")) for name in PROFILES}
-        report = reconcile(control, docs, args.expect)
+        docs = {name: load(args.folder / (name + ".json")) for name in mode.profiles}
+        report = reconcile(control, docs, args.expect, mode=args.mode,
+                           expect_population=args.expect_population)
         print(json.dumps(report, sort_keys=True, allow_nan=False))
         return 0
     except (ValueError, OSError, RuntimeError, OverflowError) as exc:
         status = exc.status if isinstance(exc, Reject) else 2
         reason = exc.code if isinstance(exc, Reject) else "check_inputs"
-        print(json.dumps(dict(schema="deal-reconciliation/1", certified=False, authority="none",
+        print(json.dumps(dict(schema=mode.report_schema, certified=False, authority="none",
                               external_actions=0, state="UNVERIFIED" if status == 4 else "INVALID",
                               reason=reason)))
         return status

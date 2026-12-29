@@ -13,14 +13,19 @@ import commercial
 from export_profiles import PROFILES, Reject, digest, load, reconcile
 
 EXAMPLE = ROOT / "examples/profiles"
+POPULATION_PIN = "12d553b4d300bfc9dc13ca92a61269ec5072c65f48e6710470aa23980e1d7c22"
 PIN = "0b4a8e60ce7e3b97c0803b45449110a8898779927f08e4c66a1aa6cb71ec3b4f"
 CONTROL = load(EXAMPLE / "coverage.json")
 DOCS = {name: load(EXAMPLE / (name + ".json")) for name in PROFILES}
+CRM_PIN = "cad11160bdcf2166309e2c0e423e370a6973cac619dc829ae895bd8cb3d23174"
+CRM_CONTROL = load(EXAMPLE / "coverage-three-crm.json")
+CRM_DOCS = {name: load(EXAMPLE / (name + ".json")) for name in ("salesforce", "hubspot", "zoho")}
 
 
 class Profiles(unittest.TestCase):
     def test_population(self):
         result = reconcile(CONTROL, DOCS, PIN)
+        self.assertEqual(result["sha256"], "12b673e58aca1821903794bcecebeb7b7a0240a26bd7f34a895e3e5719c56b8f")
         self.assertEqual(result, reconcile(CONTROL, DOCS, PIN))
         self.assertEqual((result["state"], result["certified"], result["active"], result["deleted"]),
                          ("REVIEW", True, 2, 1))
@@ -28,8 +33,7 @@ class Profiles(unittest.TestCase):
         self.assertEqual(result.pop("sha256"), digest(result))
         population = result["population"]
         self.assertEqual(digest(population), result["population_sha256"])
-        self.assertEqual(digest(population),
-                         "12d553b4d300bfc9dc13ca92a61269ec5072c65f48e6710470aa23980e1d7c22")
+        self.assertEqual(digest(population), POPULATION_PIN)
         active, _ = commercial.records((ROOT / "examples/commercial/current.csv").read_bytes(),
                                        result["scope"])
         self.assertEqual(active, {ref: {k: row[k] for k in ("deal_owner", "currency", "amount_minor")}
@@ -53,10 +57,99 @@ class Profiles(unittest.TestCase):
         for key in ("SF-25", "W026", "demo-ledger", "page-2", "D27", "SF-B"):
             self.assertNotIn(key, json.dumps(result))
 
-    def refused(self, reason, docs=DOCS, control=CONTROL, status=4, pin=None):
+    def refused(self, reason, docs=DOCS, control=CONTROL, status=4, pin=None, mode="warehouse",
+                expect_population=None):
         with self.assertRaises(Reject) as caught:
-            reconcile(control, docs, pin or digest(control))
+            reconcile(control, docs, pin or digest(control), mode=mode, expect_population=expect_population)
         self.assertEqual((caught.exception.code, caught.exception.status), (reason, status))
+
+    def test_shared_cent_error(self):
+        for mode, baseline, exports, pin in (("warehouse", CONTROL, DOCS, PIN),
+                                             ("three-crm", CRM_CONTROL, CRM_DOCS, CRM_PIN)):
+            with self.subTest(mode=mode):
+                control, docs = deepcopy(baseline), deepcopy(exports)
+                docs["salesforce"]["pages"][0]["rows"][0]["Amount"] = "12500.01"
+                docs["hubspot"]["pages"][0]["rows"][1]["amount"] = "12500.01"
+                if mode == "warehouse":
+                    docs["warehouse"]["pages"][0]["rows"][2]["amount_minor"] = 1250001
+                else:
+                    docs["zoho"]["pages"][0]["rows"][0]["Amount"] = "12500.01"
+                self.refused("page_changed", docs, control, mode=mode, expect_population=POPULATION_PIN)
+                for name, doc in docs.items():
+                    control["sources"][name]["page_sha256"] = list(map(digest, doc["pages"]))
+                self.refused("control_changed", docs, control, pin=pin, mode=mode,
+                             expect_population=POPULATION_PIN)
+                result = reconcile(control, docs, digest(control), mode=mode)
+                self.assertEqual(result["state"], "REVIEW")
+                self.assertNotEqual(result["population_sha256"], POPULATION_PIN)
+                self.refused("population_changed", docs, control, mode=mode,
+                             expect_population=POPULATION_PIN)
+
+    def test_three_crm(self):
+        result = reconcile(CRM_CONTROL, CRM_DOCS, CRM_PIN, mode="three-crm")
+        self.assertEqual(result["sha256"], "5a54f252f36da71d0110873b07214a566bba2747fe0c0998e6abf17577160eac")
+        self.assertEqual(result["schema"], "deal-reconciliation/2")
+        self.assertEqual((result["state"], result["certified"], result["active"], result["deleted"]),
+                         ("REVIEW", True, 2, 1))
+        self.assertEqual((result["authority"], result["external_actions"]), ("none", 0))
+        self.assertEqual(result["population"], reconcile(CONTROL, DOCS, PIN)["population"])
+        self.assertEqual(result["evidence"].keys(), CRM_DOCS.keys())
+        proof = result["evidence"]["zoho"]
+        self.assertEqual(proof["profile"], "zoho-deal/1")
+        self.assertEqual(proof["source_sha256"], digest(CRM_DOCS["zoho"]))
+        self.assertEqual(proof["population_sha256"], digest(result["population"]))
+        deleted = next(ref for ref, row in result["population"].items() if row["deleted"])
+        self.assertEqual(proof["positions"][deleted], dict(
+            page=1, row=3, sha256=digest(CRM_DOCS["zoho"]["pages"][0]["rows"][2])))
+        self.assertEqual(result.pop("sha256"), digest(result))
+
+    def test_modes_are_distinct(self):
+        self.refused("control_version", CRM_DOCS, CRM_CONTROL, status=2)
+        self.refused("control_version", status=2, mode="three-crm")
+        self.refused("incomplete_sources", DOCS, CRM_CONTROL, mode="three-crm")
+        self.refused("incomplete_sources", CRM_DOCS)
+        self.refused("profile", dict(CRM_DOCS, zoho=DOCS["warehouse"]), CRM_CONTROL,
+                     status=2, mode="three-crm")
+
+    def test_three_crm_drift_and_coverage(self):
+        control = deepcopy(CRM_CONTROL)
+        control["sources"]["zoho"]["mapping_sha256"] = "0" * 64
+        self.refused("control_changed", CRM_DOCS, control, pin=CRM_PIN, mode="three-crm")
+        self.refused("mapping_changed", CRM_DOCS, control, mode="three-crm")
+        docs = deepcopy(CRM_DOCS)
+        page = docs["zoho"]["pages"][0]
+        page["rows"][0]["Amount"] = "12500.01"
+        self.refused("page_changed", docs, CRM_CONTROL, mode="three-crm")
+        control = deepcopy(CRM_CONTROL)
+        control["sources"]["zoho"]["page_sha256"] = [digest(page)]
+        self.refused("population_mismatch", docs, control, mode="three-crm")
+        docs = deepcopy(CRM_DOCS)
+        page = docs["zoho"]["pages"][0]
+        page["rows"].pop()  # Both active deals still match.
+        control["sources"]["zoho"]["page_sha256"] = [digest(page)]
+        self.refused("incomplete_roster", docs, control, mode="three-crm")
+        docs["zoho"]["pages"].clear()
+        self.refused("incomplete_pages", docs, CRM_CONTROL, mode="three-crm")
+
+    def test_three_crm_rows_and_links(self):
+        for kind in ("deals", "sellers"):
+            control = deepcopy(CRM_CONTROL)
+            control[kind][1]["zoho"] = control[kind][0]["zoho"]
+            self.refused("ambiguous_link", CRM_DOCS, control, mode="three-crm")
+        for index, delta, reason, status in (
+                (0, dict(id="25"), "unknown_deal", 4),
+                (0, dict(Owner_Id="2"), "unknown_seller", 4),
+                (1, dict(id="0025"), "duplicate_deal", 4),
+                (0, dict(Owner={"id": "002"}), "invalid_shape", 2),
+                (0, dict(Amount=12500), "invalid_amount", 2),
+                (2, dict(Deleted="true"), "invalid_deletion", 2),
+                (2, dict(Amount="0"), "tombstone_payload", 4),
+                (0, dict(Deleted=True, Amount=None, Currency=None, Owner_Id=None),
+                 "deletion_mismatch", 4)):
+            with self.subTest(delta=delta):
+                docs = deepcopy(CRM_DOCS)
+                docs["zoho"]["pages"][0]["rows"][index].update(delta)
+                self.refused(reason, docs, CRM_CONTROL, status, mode="three-crm")
 
     def test_control(self):
         changed = deepcopy(CONTROL)
@@ -143,28 +236,44 @@ class Profiles(unittest.TestCase):
             self.refused("invalid_clock", docs, status=2)
 
     def test_cli(self):
-        def run(folder, status, reason=None):
+        def run(folder, status, reason=None, *, three_crm=False, population=None):
+            flags = ["--mode", "three-crm"] if three_crm else []
+            if population is not None:
+                flags.extend(["--expect-population", population])
+            control = "coverage-three-crm.json" if three_crm else "coverage.json"
+            pin = CRM_PIN if three_crm else PIN
             proc = subprocess.run([sys.executable, "-I", "-B", "-S", ROOT / "export_profiles.py",
-                                   folder, "--control", EXAMPLE / "coverage.json", "--expect", PIN],
+                                   folder, *flags, "--control", EXAMPLE / control, "--expect", pin],
                                   capture_output=True, timeout=20)
             self.assertEqual(proc.returncode, status, proc.stderr)
             self.assertFalse(proc.stderr)
             response = json.loads(proc.stdout)
             if status:
-                self.assertEqual(response, dict(schema="deal-reconciliation/1", certified=False,
+                schema = "deal-reconciliation/2" if three_crm else "deal-reconciliation/1"
+                self.assertEqual(response, dict(schema=schema, certified=False,
                                                 state="UNVERIFIED" if status == 4 else "INVALID",
                                                 reason=reason, authority="none", external_actions=0))
+            elif three_crm:
+                self.assertEqual(response, reconcile(CRM_CONTROL, CRM_DOCS, CRM_PIN, mode="three-crm"))
             else:
                 self.assertEqual(response, reconcile(CONTROL, DOCS, PIN))
 
-        run(EXAMPLE, 0)
+        for three_crm in (False, True):
+            with self.subTest(three_crm=three_crm):
+                run(EXAMPLE, 0, three_crm=three_crm)
+                run(EXAMPLE, 0, three_crm=three_crm, population=POPULATION_PIN)
+                run(EXAMPLE, 4, "population_changed", three_crm=three_crm, population="0" * 64)
+                run(EXAMPLE, 2, "invalid_sha256", three_crm=three_crm, population="g" * 64)
+                run(EXAMPLE, 2, "invalid_sha256", three_crm=three_crm, population="")
         with TemporaryDirectory() as tmp:
             folder = Path(tmp).resolve()
             run(folder, 4, "missing_input")
             docs = deepcopy(DOCS)
-            docs["salesforce"]["pages"].pop(1)
             for name, doc in docs.items():
                 (folder / (name + ".json")).write_text(json.dumps(doc), encoding="utf-8")
+            run(folder, 4, "missing_input", three_crm=True)
+            docs["salesforce"]["pages"].pop(1)
+            (folder / "salesforce.json").write_text(json.dumps(docs["salesforce"]), encoding="utf-8")
             run(folder, 4, "incomplete_pages")
             (folder / "salesforce.json").write_text('{"demo":1,"demo":2}', encoding="utf-8")
             run(folder, 2, "duplicate_json_key")

@@ -1,0 +1,46 @@
+{
+  "schema": "deal-export/1",
+  "profile": "zoho-deal/1",
+  "batch": "demo-zoho-7",
+  "scope": "demo-ledger",
+  "cut_id": "demo-cut-7",
+  "as_of": "2026-11-03T12:00:00Z",
+  "known_at": "2026-11-04T12:00:00Z",
+  "population": "full",
+  "pages": [
+    {
+      "number": 1,
+      "cursor": null,
+      "next": null,
+      "rows": [
+        {
+          "id": "0025",
+          "Owner_Id": "002",
+          "Amount": "12500.0",
+          "Currency": "USD",
+          "Deleted": false,
+          "Effective_At": "2026-11-03T17:30:00+05:30",
+          "Observed_At": "2026-11-04T17:30:00+05:30"
+        },
+        {
+          "id": "0026",
+          "Owner_Id": "001",
+          "Amount": "8000",
+          "Currency": "EUR",
+          "Deleted": false,
+          "Effective_At": "2026-11-01T11:00:00+05:30",
+          "Observed_At": "2026-11-01T12:00:00+05:30"
+        },
+        {
+          "id": "0027",
+          "Owner_Id": null,
+          "Amount": null,
+          "Currency": null,
+          "Deleted": true,
+          "Effective_At": "2026-11-03T05:45:00+05:30",
+          "Observed_At": "2026-11-03T05:50:00+05:30"
+        }
+      ]
+    }
+  ]
+}

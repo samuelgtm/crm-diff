@@ -31,6 +31,12 @@ Run `python -I -B -S handoff.py --example --brief` for a short decision with the
 
 [Measure migration size and commercial cut limits](docs/scale.md)
 
+## Do three exports agree?
+
+[Compare the fictional Salesforce, HubSpot and Zoho exports](docs/export-profiles.md#compare-salesforce-hubspot-and-zoho) against one roster, including a deleted deal. The default example uses a warehouse as the third source. Both run offline.
+
+Three matching exports can still share the same error. Supply `--expect-population` with an independently verified digest for the same scope and cutoff to catch a shared discrepancy. A mismatch withholds the result.
+
 ## Where the $18,000 moved
 
 The fictional import balances at $30,000. One $18,000 opportunity moved to the wrong office. The contact stayed in East while the staged deal moved to West.
